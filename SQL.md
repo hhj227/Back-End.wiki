@@ -157,7 +157,7 @@ table 구조를 확인하기 위해,  DESCRIBE 명령을 사용할 수 있습니
 ```
 desc 테이블명;
 ```
-### DML(select, insert, update, delete)
+### 데이터 조작어 DML(select, insert, update, delete)
 * SELECT – 검색
 * INSERT - 등록
 * UPDATE - 수정
@@ -368,4 +368,45 @@ select문과 join에 대해 알아보세요.
 ANSWER>
 ```sql
 SELECT E.NAME 이름, D.NAME 부서명 FROM EMPLOYEE E, DEPARTMENT D WHERE E.DEPTNO=D.DEPTNO;
+```
+
+### 데이터 정의어 DDL(create, drop)
+* create table
+* alter table
+* drop table
+
+#### 테이블 생성
+* 데이터 형 외에도 속성값의 빈 값 허용 여부는 NULL 또는 NOT NULL로 설정
+* DEFAULT 키워드와 함께 입력하지 않았을 때의 초기값을 지정
+* 입력하지 않고 자동으로 1씩 증가하는 번호를 위한 AUTO_INCREMENT
+```sql
+create table 테이블명( 
+          필드명1 타입 [NULL | NOT NULL][DEFAULT ][AUTO_INCREMENT], 
+          필드명2 타입 [NULL | NOT NULL][DEFAULT ][AUTO_INCREMENT], 
+          필드명3 타입 [NULL | NOT NULL][DEFAULT ][AUTO_INCREMENT], 
+          ........... 
+          PRIMARY KEY(필드명) 
+          );
+
+CREATE TABLE EMPLOYEE2(   
+            empno      INTEGER NOT NULL PRIMARY KEY,  
+           name       VARCHAR(10),   
+           job        VARCHAR(9),   
+           boss       INTEGER,   
+           hiredate   VARCHAR(12),   
+           salary     DECIMAL(7, 2),   
+           comm       DECIMAL(7, 2),   
+          deptno     INTEGER);
+```
+
+#### 테이블 수정 (컬럼 추가 / 삭제)
+```sql
+alter table 테이블명
+          add  필드명 타입 [NULL | NOT NULL][DEFAULT ][AUTO_INCREMENT];
+
+alter table 테이블명
+         drop  필드명;
+
+alter table EMPLOYEE2
+add birthdate varchar(12);
 ```
