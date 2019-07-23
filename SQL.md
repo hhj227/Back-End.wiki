@@ -182,4 +182,190 @@ select empno, name, job from employee;
 ```sql
 select empno as 사번, name as 이름, job as 직업 from employee;
 ```
-as빼도 된다.
+as빼도 된다. 다만 alias에 공백이 있을 경우 ''로 감싸주어야 한다.
+
+#### SELECT 구문 예제(컬럼의 합성(Concatenation)): 문자열 결합함수 concat 사용
+```sql
+SELECT concat( empno, '-', deptno) AS '사번-부서번호' 
+FROM employee;
+```
+#### SELECT 구문 예제(중복행의 제거): 중복되는 행이 출력되는 경우, DISTINCT 키워드로 중복행을 제거
+```sql
+select distinct deptno from employee;
+```
+
+#### SELECT 구문 예제(정렬하기) ORDER BY 절
+```sql
+SELECT(DISTINCT) 칼럼명(ALIAS) FROM 테이블명 ORDER BY 칼럼이나 표현식 (ASC 또는 DESC)
+
+select empno, name, job from employee order by name;
+select empno, name, job from employee order by name desc;
+select empno, name, job from employee order by 2 desc; //두번째 칼럼을 기준으로 정렬
+```
+
+#### SELECT 구문 예제(특정 행 검색- where절)
+```sql
+SELECT(DISTINCT) 칼럼명(ALIAS) FROM 테이블명 WHERE 조건식 ORDER BY 칼럼이나 표현식 (ASC 또는 DESC)
+
+select name, hiredate from employee where hiredate < '1981-01-01'; //산술비교 연산자
+select name, deptno from employee where deptno = 30; //논리연산자
+select name, deptno from employee where deptno in (10, 30); //IN 키워드
+select name, job from employee where name like '%A%'; //LIKE 키워드: employee 테이블에서 이름에 'A'가 포함된 사원의 이름(name)과 직업(job)을 출력하시오.
+```
+LIKE 키워드
+* 와일드 카드를 사용하여 특정 문자를 포함한 값에 대한 조건을 처리
+* % 는 0에서부터 여러 개의 문자열을 나타냄
+* _ 는 단 하나의 문자를 나타내는 와일드 카드
+
+#### SELECT 구문 예제(함수의 사용): UCASE, UPPER, LCASE, LOWER, substring, LPAD, RPAD, TRIM, LTRIM, RTRIM, ABS(x), MOD(n,m) %
+FROM이 없으면 테이블에서 조회하는거 아님
+```sql
+mysql> SELECT UPPER('SEoul'), UCASE('seOUL');
+ +-----------------+-----------------+
+  | UPPER('SEoul') | UCASE('seOUL') |
+  +-----------------+-----------------+
+  | SEOUL            | SEOUL            |
+  +-----------------+-----------------+
+
+mysql> SELECT LOWER('SEoul'), LCASE('seOUL');
+ +-----------------+-----------------+
+  | LOWER('SEoul') | LCASE('seOUL') |
+  +-----------------+-----------------+
+  | seoul              | seoul             |
+  +-----------------+-----------------+
+
+mysql> SELECT SUBSTRING('Happy Day',3,2);
+  +-----------------+-----------------+
+  | SUBSTRING('Happy Day',3,2)      |
+  +-----------------+-----------------+
+  | pp                                       |
+  +-----------------+-----------------+
+
+mysql> SELECT LPAD('hi',5,'?'),LPAD('joe',7,'*');
+  +------------------+-------------------+
+  | LPAD('hi',5,'?')    | LPAD('joe',7,'*')   |
+  +------------------+-------------------+
+  | ???hi               |           ****joe    |
+  +------------------+-------------------+
+
+mysql> SELECT LTRIM(' hello '), RTRIM(' hello ');
++-------------------------------------+
+| LTRIM(' hello ') | RTRIM(' hello ')  |
++-------------------------------------+
+| 'hello '            | '  hello‘            |
++-------------------------------------+
+
+mysql> SELECT TRIM(' hi '),TRIM(BOTH 'x' FROM 'xxxhixxx');
++----------------+-----------------------------------+
+| TRIM(' hi ')     | TRIM(BOTH 'x' FROM 'xxxhixxx') |
++----------------+-----------------------------------+
+| hi                 | hi                                       |
++----------------+-----------------------------------+
+
+mysql> SELECT ABS(2), ABS(-2);
++-----------+------------+ 
+| ABS(2)     | ABS(-2)    | 
++-----------+------------+ 
+| 2            | 2             | 
++-----------+------------+
+
+mysql> SELECT MOD(234,10), 253 % 7, MOD(29,9);
++----------------+------------+-------------+ 
+| MOD(234,10)  | 253 % 7   | MOD(29,9) | 
++----------------+------------+-------------+ 
+|      4.             |       1      |      2         | 
++----------------+------------+-------------+
+```
+
+**SELECT 구문(함수의 사용)**
+* FLOOR(x) : x보다 크지 않은 가장 큰 정수를 반환합니다. BIGINT로 자동 변환합니다.
+* CEILING(x) : x보다 작지 않은 가장 작은 정수를 반환합니다.
+* ROUND(x) : x에 가장 근접한 정수를 반환합니다.
+* POW(x,y) POWER(x,y) : x의 y 제곱 승을 반환합니다.
+* GREATEST(x,y,...) : 가장 큰 값을 반환합니다.
+* LEAST(x,y,...) : 가장 작은 값을 반환합니다.
+* CURDATE(),CURRENT_DATE : 오늘 날짜를 YYYY-MM-DD나 YYYYMMDD 형식으로 반환합니다.
+* CURTIME(), CURRENT_TIME : 현재 시각을 HH:MM:SS나 HHMMSS 형식으로 반환합니다.
+* NOW(), SYSDATE() , CURRENT_TIMESTAMP : 오늘 현시각을 YYYY-MM-DD HH:MM:SS나 YYYYMMDDHHMMSS 형식으로 반환합니다. 
+* DATE_FORMAT(date,format) : 입력된 date를 format 형식으로 반환합니다.
+* PERIOD_DIFF(p1,p2) : YYMM이나 YYYYMM으로 표기되는 p1과 p2의 차이 개월을 반환합니다.
+
+#### SELECT 구문(CAST 형변환): CAST, CONVERT
+```sql
+mysql> select cast(now() as date);
++---------------------+
+| cast(now() as date) |
++---------------------+
+| 2003-09-25          |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> select cast(1-2 as unsigned);
++----------------------------+
+|   cast(1-2 as unsigned)    |
++----------------------------+
+|  18446744073709551615 |
++----------------------------+
+```
+
+#### SELECT 구문(그룹함수)
+```sql
+SELECT AVG(salary) , SUM(salary)
+FROM employee
+WHERE deptno = 30;
+```
+
+#### SELECT 구문 예제(그룹함수와 groupby 절) 
+```sql
+SELECT deptno, AVG(salary) , SUM(salary)
+
+FROM employee
+
+group by deptno;
+```
+
+#### 데이터 입력 (INSERT문)
+```sql
+INSERT INTO 테이블명(필드1, 필드2, 필드3, 필드4, … ) 
+        VALUES ( 필드1의 값, 필드2의 값, 필드3의 값, 필드4의 값, … )
+
+INSERT INTO 테이블명
+        VALUES ( 필드1의 값, 필드2의 값, 필드3의 값, 필드4의 값, … )
+
+insert into ROLE (role_id, description) values ( 200, 'CEO');
+```
+* 필드명을 지정해주는 방식은 디폴트 값이 세팅되는 필드는 생력할 수 있습니다.
+* 필드명을 지정해주는 방식은  추 후, 필드가 추가/변경/수정 되는 변경에 유연하게 대처 가능합니다.
+* 필드명을 생략했을 경우에는 모든 필드 값을 반드시 입력해야 합니다.
+
+#### 데이터 수정(UPDATE문)
+_where절을 안줄 경우 모든 데이터가 수정되니 조심해야 합니다._
+```sql
+ UPDATE  테이블명
+        SET  필드1=필드1의값, 필드2=필드2의값, 필드3=필드3의값, …
+   WHERE  조건식
+
+update ROLE
+
+set description = 'CTO'
+
+where role_id = 200;
+```
+
+#### 데이터 삭제(DELETE문)
+_조건식을 주지 않으면 전체 로우가 영향을 미치니 조심해서 사용하도록 합니다._
+```sql
+ DELETE
+      FROM  테이블명
+WHERE  조건식
+
+delete from ROLE where role_id = 200;
+```
+
+QUIZ>사원의 이름과 그 사원이 속한 부서명을 구하려면 어떻게 해야할까요?
+이 경우엔 EMPLOYEE 테이블과 DEPARTMENT 테이블을 조인(Join)해야 합니다. 
+select문과 join에 대해 알아보세요.
+ANSWER>
+```sql
+SELECT E.NAME 이름, D.NAME 부서명 FROM EMPLOYEE E, DEPARTMENT D WHERE E.DEPTNO=D.DEPTNO;
+```
