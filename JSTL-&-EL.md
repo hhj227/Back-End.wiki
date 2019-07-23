@@ -191,3 +191,70 @@ ex) <c:if test="${n == 0}">
     </c:otherwise>   
 </c:choose>
 
+#### 코어 태그: 흐름제어 태그 - forEach
+```jsp
+<c:forEach var="변수" items="아이템" [begin="시작 인덱스 번호"] [end="끝 인덱스 번호"]>
+${변수}
+</c:forEach>
+```
+
+```jsp
+<c:forEach items="${list}" var="item">
+${item } <br>
+```
+
+#### 코어 태그: 흐름제어태그 - import
+```jsp
+<c:import url="URL" var="캐릭터 인코딩" var="변수명" scope="범위">
+   <c:param name="파라미터 이름" value="파라미터 값" />
+</c:import>
+
+_예시_
+jstlValue.jsp
+```jsp
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+Kang kyungmi
+```
+
+jstl05.jsp
+```jsp
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %> 
+<%@ page import="java.util.*" %>
+<c:import url="http://localhost:8080/webapp/jstlValue.jsp" var="urlValue" scope="request"></c:import>
+...
+<body>
+읽어들인 값 : ${urlValue}
+</body>
+```
+
+#### 코어 태그: 흐름제어태그 - redirect
+```
+<c:redirect url="리다이렉트할 URL">
+    <c:param name="파라미터 이름" value="파라미터 값" />
+</c:redirect>
+```
+
+_예시_
+```jsp
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %> 
+<c:redirect url="jstlRedirectPage.jsp"></c:redirect>
+```
+
+#### 코어 태그: 기타태그 - out
+jspWriter에 데이터를 출력한다
+예를 들어 알림 창이 뜨게 하는 페이지를 그대로 화면에 찍는다. 태그도 $lt 같이 변환된 형태로 찍힌다.
+```jsp
+<c:out value="value" escapeXML="{true|false}" default="defaultValue" />
+```
+
+_예시_
+```jsp
+<c:set var="t" value="<script type='text/javascript'>alert(1);</script>" />
+${t}
+<c:out value="${t}" escapeXml="true" />
+<c:out value="${t}" escapeXml="false" />
+```
+
+QUIZ> JSTL의 태그는 XML태그 문법을 사용합니다. 그래서 반드시 태그가 닫히거나 '/>'로 끝나야 합니다. JSP가 제공하는 문법 중 사용자 정의 태그라는 것을 통해 만들어졌기 때문입니다. 이번 시간엔 JSTL의 core태그에 대해서 살펴봤는데요. 그 외의 태그들에는 어떤 게 있는지 찾아보고, 왜 그러한 태그가 필요한지 생각해보세요.
+ANSWER> 
