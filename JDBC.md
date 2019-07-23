@@ -28,3 +28,7 @@ _닫을때는 반대로 닫아준다._
 이것을 spring을 사용해서 편하게 코딩할것임
 
 Eclipse - Source - Override/Implement Methods
+
+QUIZ> JDBC를 이용해서 입력/수정/삭제/조회 메소드를 만들다 보면, 반복적인 코드가 많다는 것을 알 수 있습니다.반복되는 부분을 별도의 메서드나 클래스로 추출한다면 어떤 부분의 중복을 제거할수 있을까요?
+ JDK7부터 추가된 try-with-resource 구문을 이용한다면 예제 코드 중 어떤 부분을 줄일 수 있을까요? 
+ANSWER> 
