@@ -409,4 +409,41 @@ alter table 테이블명
 
 alter table EMPLOYEE2
 add birthdate varchar(12);
+
+
+alter table EMPLOYEE2
+
+drop birthdate;​
+
+alter table  테이블명
+     change  필드명  새필드명 타입 [NULL | NOT NULL][DEFAULT ][AUTO_INCREMENT];
+
+alter table EMPLOYEE2
+
+change deptno dept_no int(11);
 ```
+
+#### 테이블 이름 변경
+```sql
+alter table  테이블명 rename 변경이름
+
+alter table EMPLOYEE2
+
+rename EMPLOYEE3;
+```
+
+#### 테이블 삭제하기
+```sql
+drop table 테이블이름;
+
+drop table EMPLOYEE2;
+```
+
+QUIZ> 칼럼의 길이가 10인데, 해당 칼럼에 값이 저장되어 있습니다.  이 때 칼럼의 길이를 5로 바꾼다면 어떤 일이 벌어질까요?
+문자열을 저장하는 데이터 타입인 CHAR와 VARCHAR 차이점에 대해 알아보고 어떤 상황에서 CHAR 또는 VARCHAR 를 선택하는 것이 효율적인지 생각해봅시다.
+문자열 데이터 타입에는 문자셋을 지정할 수 있습니다. 문자셋에 따라 해당 필드가 차지하는 공간 크기를 한번 계산해보자. (예: VARCHAR(10) CHARACTER SET UTF8; 은 몇 Byte 크기를 차지할까요? ASCII 일때는 또 몇 Byte 크기를 가질까요?
+ANSWER> 
+1. 오류가 발생하면서 해당 쿼리는 취소된다.
+2. char는 어떤 문자열이 들어와도 지정한 크기만큼 메모리가 할당된다. (c에서 배열과 비슷) varchar는 들어온 문자열의 길이를 계산해 그 크기만큼 메모리가 할당된다. (java에서 arraylist와 비슷) char는 길이 연산을 할 필요가 없는 항상 일정한 길이의 문자열을 처리할 때 즉, 길이를 구하는 연산을 안해도 되는 문자열을 처리할 때 좋고 varchar는 길이가 다양한 문자열을 받을 때 즉, 길이를 구하는 연산은 하지만 메모리 공간을 덜 차지 하게 할 수 있을 때 좋다.
+3. utf-8은 mysql에서 최대 3byte 이므로 총 30byte를 차지하고 ASCII는 1byte이므로 총 10byte를 차지한다.
+틀린 거 지적해주시면 감사하겠습니다~
