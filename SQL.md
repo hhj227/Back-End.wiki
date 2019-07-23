@@ -81,6 +81,80 @@ MySQL 8.0 버전 기준으로 첫번째 동영상 쿼리문은 이게 맞는 것
 > flush privileges;
 
 #### 생성한 Database에 접속하기
-
+_mysql 바깥에서 명령어 쳐야 한다_
 mysql –h호스트명 –uDB계정명 –p 데이터베이스이름
 mysql –h127.0.0.1 –uconnectuser –p connectdb [enter]
+
+#### MySQL 연결끊기
+quit
+exit
+
+#### MySQL 버전과 현재 날짜 구하기
+mysql> SELECT VERSION(), CURRENT_DATE;
+
+#### 계산식
+mysql> SELECT SIN(PI()/4), (4+1)*5;
+
+#### 여러 문장을 한 줄에 연속으로 붙여서 실행가능하다.
+#### 하나의 SQL은 여러 줄로 입력가능하다.
+#### SQL을 입력하는 도중에 취소할 수 있다. cmd+C
+#### DBMS에 존재하는 데이터베이스 확인하기
+mysql> show databases;
+#### 사용중인 데이터베이스 전환하기
+mysql> use mydb;
+
+### Table
+**데이터를 저장하는 공간 테이블(Table)**
+* 마이크로소프트의 엑셀(Excel)을 실행하면 표가 나옵니다. 이러한 표에 각종 값을 저장할 수 있습니다.
+* 데이터베이스도 엑셀의 표와 유사한 테이블을 가질 수 있습니다.
+* 엑셀과 다른 점은 데이터베이스를 생성해도 테이블은 존재하지 않는다는 것입니다.
+* 테이블을 사용하려면 테이블을 생성하는 SQL을 사용해야 합니다.
+* 그리고, 테이블에 값을 저장하려면 저장하기 위한 SQL을 사용해야 합니다.
+
+#### 테이블(table)의 구성요소
+* 테이블 : RDBMS의 기본적 저장구조 한 개 이상의 column과 0개 이상의 row로 구성합니다.
+* 열(Column) : 테이블 상에서의 단일 종류의 데이터를 나타냄. 특정 데이터 타입 및 크기를 가지고 있습니다.
+* 행(Row) : Column들의 값의 조합. 레코드라고 불림. 기본키(PK)에 의해 구분. 기본키는 중복을 허용하지 않으며 없어서는 안 됩니다.
+* Field : Row와 Column의 교차점으로 Field는 데이터를 포함할 수 있고 없을 때는 NULL 값을 가지고 있습니다.
+
+#### 현재 데이터베이스에 존재하는 테이블 목록 확인하기
+mysql> show tables;
+
+#### SQL 연습을 위한 테이블 생성과 값의 저장
+examples.sql을 다운로드 합니다.
+터미널에서 examples.sql이 있는 폴더로 이동한 후, 다음과 같이 명령을 수행합니다.
+명령을 수행한 후 암호를 입력합니다.
+mysql   -uconnectuser  -p  connectdb   <  examples.sql
+mysql –uconnectuser -p  connectdb
+mysql> show tables
+
+#### 테이블 구조를 확인하기 위한 DESCRIBE 명령
+table 구조를 확인하기 위해,  DESCRIBE 명령을 사용할 수 있습니다.
+짧게 DESC라고 사용해도 됩니다.
+데이터를 조회하거나 조작할때 테이블 구조 꼭 확인하기
+desc 테이블명;
+
+### DML(select, insert, update, delete)
+* SELECT – 검색
+* INSERT - 등록
+* UPDATE - 수정
+* DELETE - 삭제
+
+```sql
+SELECT(DISTINCT) 칼럼명(ALIAS)
+FROM 테이블명;
+```
+* select: 데이터 나열
+* distinct: 중복 제거
+* alias: 나타날 이름에 대한 다른 이름 부여
+* from: 선택한 컬럼이 있는 테이블을 명시
+
+#### SELECT 구문 예제(특정 컬럼 검색): SELECT 뒤에 컬럼을 콤마(,)로 구별해서 나열
+SELECT * FROM  DEPARTMENT;
+select empno, name, job from employee;
+
+#### SELECT 구문 예제(컬럼에 Alias부여하기): 컬럼에 대한 ALIAS(별칭)을 부여해서 나타내는 칼럼의 HEADING을 변경할 수 있다.
+```sql
+select empno as 사번, name as 이름, job as 직업 from employee;
+```
+as빼도 된다.
