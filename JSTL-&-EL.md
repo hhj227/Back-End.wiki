@@ -1,4 +1,4 @@
-### EL(Expression Language)
+## 1. EL(Expression Language)
 표현 언어란? 표현 언어(Expression Language)는 값을 표현하는 데 사용되는 스크립트 언어로서 JSP의 기본 문법을 보완하는 역할을 한다.
 jsp에서 표현식을 이용해 값을 출력할 때 변수의 값이 null이면 화면에 null이 출력되었습니다.
 이 경우 null인지를 check한 후 null이면 아무것도 없는 문자열을 출력해야 하는 등 불편한 과정을 거쳐야 합니다.
@@ -144,7 +144,7 @@ Q: EL문법을 사용하면서 ${k+5} 와 같은 문자열을 그대로 출력�
 A: ${ "${ k + 5 }" } 와 같이 표기하면 됩니다!
 
 
-### JSTL(JSP Standard Tag Library)
+## 2. JSTL(JSP Standard Tag Library)
 **JSP 페이지에서 조건문 처리, 반복문 처리 등을 html tag형태로 작성할 수 있게 도와줍니다.**
 java 코드를 없애고 태그 형태로 표현한다.
 결과만을 출력하고자 할 때 java를 쓰는 것보다 좋은 선택이 될 수 있다.
@@ -190,3 +190,4 @@ ex) <c:if test="${n == 0}">
     F학점입니다.
     </c:otherwise>   
 </c:choose>
+
