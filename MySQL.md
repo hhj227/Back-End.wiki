@@ -33,3 +33,14 @@ Oracle, SQL Server, MySQL, DB2 등의 상용 또는 공개 DBMS가 있다.
 - 백업 및 복구에 대한 관리가 복잡
 - 부분적 데이터베이스 손실이 전체 시스템을 정지
           
+_실습에서 사용하는 DBMS: MySQL_
+
+#### MySQL 실행(맥)
+mysql.server start
+brew services start mysql //MySQL을 데몬으로 실행하기
+brew services restart mysql
+brew services list
+
+#### MySQL 종료
+mysql.server stop
+brew services stop mysql //데몬으로 실행되는 MySQL 종료하기
