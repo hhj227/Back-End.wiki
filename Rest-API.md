@@ -101,3 +101,8 @@ http://domain/departments/1/employees
 301: 리다이렉트
 400대: 클라이언트로 인한 오류
 500대: 서버로 인한 오류
+
+### 3) Web API 실습
+
+pom.xml에 dependecy 추가하는 등 수정한 이후에는 프로젝트 우클릭-Maven-Update project 눌러줘야 한다.
+Navigator: Window-show view
