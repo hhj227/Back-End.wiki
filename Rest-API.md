@@ -16,9 +16,9 @@ REST API란 핵심 컨텐츠 및 기능을 외부 사이트에서 활용할 수 
 웹 브라우저 뿐만 아니라 앱 등 다양한 클라이언트가 등장하면서 그러한 클라이언트들에게 대응하기 위해 REST API가 널리 사용되기 시작하였습니다.
 서비스 업체들이 다양한 REST API를 제공함으로써, 클라이언트는 이러한 REST API들을 조합한 어플리케이션을 만들 수 있게 되었습니다.
 이를 매시업(Mashup)이라고 합니다.
-[네이버](https://developers.naver.com/products/intro/plan/)
-[페이스북](https://developers.facebook.com/docs/graph-api)
-[공공데이터 포탈](https://www.data.go.kr)
+* [네이버](https://developers.naver.com/products/intro/plan/)
+* [페이스북](https://developers.facebook.com/docs/graph-api)
+* [공공데이터 포탈](https://www.data.go.kr)
 
 이렇게 REST API가 널리 사용되었지만, REST를 논문으로 최초 소개한 로이필딩은 대부분의 REST API라고 하는 것들이 REST API가 아니라고 말합니다.
 REST는 다음과 같은 스타일을 반드시 지켜야 한다고 말합니다.
@@ -32,11 +32,13 @@ REST는 다음과 같은 스타일을 반드시 지켜야 한다고 말합니다
 즉, 위에서 언급한 내용을 잘 지켜야만 REST라고 말할 수 있다는 의미입니다.
 HTTP프로토콜을 사용한다면 client-server, stateless, cache, lared system, code-on-demand 등에 대해서는 모두 쉽게 구현 가능합니다.
 하지만, 문제는 uniform interface입니다.
+
 uniform interface의 스타일
 * 리소스가 URI로 식별되야 합니다.
 * 리소스를 생성,수정,추가하고자 할 때 HTTP메시지에 표현을 해서 전송해야 합니다.
 * 메시지는 스스로 설명할 수 있어야 합니다. (Self-descriptive message)
 * 애플리케이션의 상태는 Hyperlink를 이용해 전이되야 합니다.(HATEOAS)
+
 첫 번째와 두 번째 항목은 지키기 어렵지 않은데, 메시지가 스스로 설명할 수 있어야 하는 부분과 HATEOAS를 지원하는 것은 웹과는 다르게 API로는 쉽지가 않습니다.
 응답 결과에 보통 JSON 메시지(다음 시간에 간단히 다루게 됩니다.)를 사용하게 되는데, 이 JSON메시지가 어디에 전달되는지 그리고 JSON메시지를 구성하는 것이 어떤 의미를 표현해야만 메시지 스스로 설명할 수 있다고 말할 수 있는데, 그게 쉽지 않습니다.
 우리가 웹 게시판을 사용할 때, 리스트 보기를 보면, 상세보기나 글쓰기로 이동할 수 있는 링크가 있습니다.
@@ -45,9 +47,11 @@ uniform interface의 스타일
 이런 HATEOAS를 API에서 제공하는 것은 쉽지 않습니다.
 
 REST API는 쉽지 않다. 그래서, 보통은 Web API(혹은 HTTP API)를 사용한다.
+
 REST의 uniform interface를 지원하는 것은 쉽지 않기 때문에, 많은 서비스가 REST에서 바라는 것을 모두 지원하지 않고 API를 만들게 됩니다.
 * REST의 모든 것을 제공하지 않으면서 REST API라고 말하는 경우도 있습니다.
 * REST의 모든 것을 제공하지 않고 Web API 혹은 HTTP API라고 부르는 경우가 있습니다.
+
 우리는 2번째 방식을 따르려고 합니다.
 이번 시간엔 REST API가 무엇인지 개념을 살펴봤습니다.
 다음 시간에는 Web API에 대해서 알아보고 실습도 해보도록 하겠습니다.
@@ -78,6 +82,8 @@ URI는 정보의 자원을 표현해야 합니다.
 * GET /members/del/1               (x)
 * DELETE /members/1               (o)
 
+_행위를 /아래에 넣지 않는다._
+
 **슬래시 구분자(/)는 계층을 나타낼 때 사용**
 http://domain/houses/apartments
 http://domain/departments/1/employees
@@ -93,3 +99,5 @@ http://domain/departments/1/employees
 **상태코드**
 200: 성공
 301: 리다이렉트
+400대: 클라이언트로 인한 오류
+500대: 서버로 인한 오류
