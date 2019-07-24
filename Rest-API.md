@@ -97,12 +97,21 @@ http://domain/departments/1/employees
 * Accept Header를 사용합니다.
 
 **상태코드**
-200: 성공
-301: 리다이렉트
-400대: 클라이언트로 인한 오류
-500대: 서버로 인한 오류
+* 200: 성공
+* 301: 리다이렉트
+* 400대: 클라이언트로 인한 오류
+* 500대: 서버로 인한 오류
 
 ### 3) Web API 실습
 
 pom.xml에 dependecy 추가하는 등 수정한 이후에는 프로젝트 우클릭-Maven-Update project 눌러줘야 한다.
+
 Navigator: Window-show view
+
+.settings에서 org.eclipse.wst.common.project.facet.core.xml 파일에서 jst.web 버전을 3.1로 바꿔주고 이클립스 재시작
+
+project properties에서 project facets를 보면 dynamic web module 버전이 3.1로 바뀌어 있다.
+
+web.xml 파일 삭제
+
+이클립스에서 파일 복사하거나 추가하는 등의 작업은 이클립스 위에서 작업해야 한다.
