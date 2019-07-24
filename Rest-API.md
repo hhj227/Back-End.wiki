@@ -1,4 +1,5 @@
 _개요_
+
 클라이언트의 종류가 웹 브라우저, 안드로이드 앱, iOS 앱 등 다양해지면서 이러한 클라이언트들에게 정보를 제공하는 방식을 하나로 일원화시키고 싶어졌습니다.
 일원화시키는 방식 중에 대표적인 방식이 HTTP프로토콜로 API를 제공하는 것입니다.
 HTTP프로토콜로 제공하는 API를 REST API라고 합니다.
@@ -7,7 +8,7 @@ API는  Application Programming Interface의 약자입니다.
 “API(Application Programming Interface, 응용 프로그램 프로그래밍 인터페이스)는 응용 프로그램에서 사용할 수 있도록, 운영 체제나 프로그래밍 언어가 제공하는 기능을 제어할 수 있게 만든 인터페이스를 뜻합니다.
 주로 파일 제어, 창 제어, 화상 처리, 문자 제어 등을 위한 인터페이스를 제공합니다.
 
-_REST API란?_
+### 1) REST API란?
 REST는 REpresentational State Transfer라는 용어의 약자로서 2000년도에 로이 필딩 (Roy Fielding)의 박사학위 논문에서 최초로 소개되었습니다.
 REST API란 말 그대로 REST형식의 API를 말합니다. 
 REST API란 핵심 컨텐츠 및 기능을 외부 사이트에서 활용할 수 있도록 제공되는 인터페이스입니다.
@@ -52,3 +53,43 @@ REST의 uniform interface를 지원하는 것은 쉽지 않기 때문에, 많은
 다음 시간에는 Web API에 대해서 알아보고 실습도 해보도록 하겠습니다.
 
 용어에 대해 까다롭게 하는 경우가 있는데 왜 그럴까? 협업할때 발생할때 의사소통 문제 등
+
+### 2) Web API란?
+
+**Web API 디자인 가이드**
+URI는 정보의 자원을 표현해야 합니다.
+자원에 대한 행위는 HTTP Method(GET, POST, PUT, DELETE)로 표현합니다.
+ 
+자원에 대한 행위는 HTTP Method로 표현
+![](https://github.com/hhj227/Back-End/blob/master/img/http%20method.png)
+
+**URI는 정보의 자원을 표현해야 한다.**
+* GET /members : 위의 표현은 맴버의 모든 정보를 달라는 요청입니다.
+* GET /members/delete/1 : GET은 정보를 요청할 때 사용합니다. 위와 같이 동사로 삭제를 표현하면 안 됩니다.
+* DELETE /members/1 : HTTP Method 중의 하나인 DELETE를 이용하여 삭제를 표현해야 합니다.
+
+**자원에 대한 행위는 HTTP Method로 표현**
+* GET /members/1                   (o)
+* GET /members/get/1             (x)
+* GET /members/add                 (x)
+* POST /members                       (o)
+* GET /members/update/1        (x)
+* PUT /members/1                     (o)
+* GET /members/del/1               (x)
+* DELETE /members/1               (o)
+
+**슬래시 구분자(/)는 계층을 나타낼 때 사용**
+http://domain/houses/apartments
+http://domain/departments/1/employees
+
+* URI 마지막 문자로 슬래시 구분자(/)를 포함하지 않습니다.
+* 하이픈(-)은 URI가독성을 높일 때 사용합니다.
+* 언더바(_)는 사용하지 않습니다.
+* URI경로는 소문자만 사용합니다.
+* RFC 3986(URI 문법 형식)은 URI스키마와 호스트를 제외하고는 대소문자를 구별합니다.
+* 파일 확장자는 URI에 포함하지 않습니다.
+* Accept Header를 사용합니다.
+
+**상태코드**
+200: 성공
+301: 리다이렉트
