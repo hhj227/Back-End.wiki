@@ -2,7 +2,7 @@
 
 * onClick, onCharge etc.. -> event
 * 변수 앞에는 var을 써주는게 좋다
-
+* 함수 만들때는 파라미터를 self, 쓸때는 this를 쓴다
 ```js
 function nightDayHandler(self){
     var target = document.querySelector('body');
