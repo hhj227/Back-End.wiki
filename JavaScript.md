@@ -30,6 +30,19 @@ function nightDayHandler(self){
   }
 ```
 * 객체는 폴더같은 개념
+```js
+var coworkers = {
+	        "programmer":"egoing",
+	        "designer":"leezche"
+	      };
+	      document.write("programmer : "+coworkers.programmer+"<br>");
+	      document.write("designer : "+coworkers.designer+"<br>");
+	      coworkers.bookkeeper = "duru";
+	      document.write("bookkeeper : "+coworkers.bookkeeper+"<br>");
+	      coworkers["data scientist"] = "taeho";
+	      document.write("data scientist : "+coworkers["data scientist"]+"<br>");
+```
+
 
 ### CSS Tips
 
