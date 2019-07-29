@@ -43,7 +43,7 @@ var app = http.createServer(function(request,response){
     }
     response.writeHead(200);
     response.end(fs.readFileSync(__dirname + _url)); //사용자가 접속한 url에 따라서 파일 찾아줌
-    response.end(queryData.id); // 위의 코드와 똑같이 파일을 찾아줄 수 있다
+    response.end(queryData.id); // localhost:3000?id=HTML -> HTML이라 적힌 화면이 나온다
 });
 app.listen(3000);
 ```
