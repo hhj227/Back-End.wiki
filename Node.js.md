@@ -14,3 +14,36 @@ var letter = `hello ${name}` //hello han
 var eq = `1+1 is ${1+1}` //1+1 is 2
 ```
 
+## 3. URL의 이해
+http://opentutorials.org:3000/main?id=HTML&page=12
+
+* http: protocol
+* opentutorials.org: host(domain)
+* 3000: port
+```js
+app.listen(3000)
+```
+* main: path
+* id=HTML&page=12: query string
+
+query string은 request.url에 들어간다.
+⬇️
+```js
+var http = require('http');
+var fs = require('fs');
+var url = require('url');
+var app = http.createServer(function(request,response){
+    var _url = request.url;
+    var queryData = url.parse(request.url, true).query;
+    console.log(_url); // if I typed localhost:3000?id=HTML, result is /?id=HTML
+    console.log(queryData); // localhost:3000?id=HTML&pw=1111 -> { id: 'HTML', pw: '1111' } (객체)
+    console.log(queryData.id); // -> HTML
+    if(request._url == '/'){
+      _url = '/index.html';
+    }
+    response.writeHead(200);
+    response.end(fs.readFileSync(__dirname + _url)); //사용자가 접속한 url에 따라서 파일 찾아줌
+    response.end(queryData.id); // 위의 코드와 똑같이 파일을 찾아줄 수 있다
+});
+app.listen(3000);
+```
