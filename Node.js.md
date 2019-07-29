@@ -10,5 +10,6 @@
 
 ```js
 var letter = `hello ${name}`
+`1+1 is ${1+1}`
 ```
 
