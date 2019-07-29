@@ -78,7 +78,7 @@ var Body = {
 	  }
 ```
 * 파일로 쪼개서 넣을때 장점: 유지보수 용이, 파일이 캐시에 저장되기 때문에 처음에 웹페이지 부를때는 안좋지만 두번째부터는 빨라짐
-* jQuery
+* jQuery Library
 ```js
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 var Links = {
