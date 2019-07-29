@@ -1,0 +1,18 @@
+### Tips
+
+* onClick, onCharge etc.. -> event
+* 변수 앞에는 var을 써주는게 좋다
+
+
+
+### CSS Tips
+
+* 선택자의 우선순위 1. #id 2. .class 3. span
+* 무색 무취의 선택자: div(create new line), span(doesn't create new line)
+
+```html
+<input type="button" value="night" onclick="
+    document.querySelector('body').style.backgroundColor = 'black';
+    document.querySelector('body').style.color = 'white';
+  ">
+```
