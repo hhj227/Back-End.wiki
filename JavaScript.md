@@ -29,6 +29,7 @@ function nightDayHandler(self){
     }
   }
 ```
+* 객체는 폴더같은 개념
 
 ### CSS Tips
 
