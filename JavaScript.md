@@ -56,6 +56,27 @@ for(var key in coworkers) {
 	      }
 	      coworkers.showAll();
 ```
+* 객체 안에 메소드 넣기 : document도 마찬가지로 객체. querySelectorAll같은 메소드를 가지고 있음
+```js
+var Links = {
+	    setColor:function(color){
+	      var alist = document.querySelectorAll('a');
+	      var i = 0;
+	      while(i < alist.length){
+	        alist[i].style.color = color;
+	        i = i + 1;
+	      }
+	    }
+	  }
+var Body = {
+	    setColor:function (color){
+	      document.querySelector('body').style.color = color;
+	    },
+	    setBackgroundColor:function (color){
+	      document.querySelector('body').style.backgroundColor = color;
+	    }
+	  }
+```
 
 ### CSS Tips
 
