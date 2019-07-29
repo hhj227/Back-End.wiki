@@ -9,7 +9,8 @@
 템플릿 리터럴의 시작과 끝에 쓰임
 
 ```js
-var letter = `hello ${name}`
-`1+1 is ${1+1}`
+name = 'han'
+var letter = `hello ${name}` //hello han 
+var eq = `1+1 is ${1+1}` //1+1 is 2
 ```
 
