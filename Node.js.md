@@ -160,3 +160,6 @@ var app = http.createServer(function(request,response){
 app.listen(3000);
 ```
 
+## 6. 콘솔에서의 입력값
+
+output <- program <- input
