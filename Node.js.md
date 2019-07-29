@@ -102,3 +102,6 @@ var app = http.createServer(function(request,response){
 app.listen(3000);
 ```
 
+## 5. Node.js에서 파일 읽기
+
+_CRUD: Create Read Update Delete_
