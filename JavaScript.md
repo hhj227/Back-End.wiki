@@ -48,6 +48,14 @@ for(var key in coworkers) {
 	        document.write(key+' : '+coworkers[key]+'<br>');
 	      }
 ```
+```js
+	      coworkers.showAll = function(){
+	        for(var key in this) {
+	          document.write(key+' : '+this[key]+'<br>');
+	        }
+	      }
+	      coworkers.showAll();
+```
 
 ### CSS Tips
 
