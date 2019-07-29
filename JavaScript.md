@@ -42,7 +42,12 @@ var coworkers = {
 	      coworkers["data scientist"] = "taeho";
 	      document.write("data scientist : "+coworkers["data scientist"]+"<br>");
 ```
-
+* 객체 iterate
+```js
+for(var key in coworkers) {
+	        document.write(key+' : '+coworkers[key]+'<br>');
+	      }
+```
 
 ### CSS Tips
 
