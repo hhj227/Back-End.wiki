@@ -162,4 +162,4 @@ app.listen(3000);
 
 ## 6. 콘솔에서의 입력값
 
-output <- program <- input
+output <- program <- input(parameter: 입력되는 정보의 형식, argument: 그 형식에 맞게 실제로 입력한 값)
