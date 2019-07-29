@@ -105,3 +105,11 @@ app.listen(3000);
 ## 5. Node.js에서 파일 읽기
 
 _CRUD: Create Read Update Delete_
+
+```js
+var fs = require('fs');
+
+fs.readFile('sample.txt', 'utf-8', function(err, data){
+    console.log(data);
+});
+```
