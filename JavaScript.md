@@ -88,6 +88,16 @@ var Links = {
 }
 ```
 * Application Programmin Interface -> API ex) alert
+* 어떤 태그를 삭제하고 싶다거나 어떤 태그에 자식 태그를 추가하고 싶다면 document 객체의 메소드와 DOM(Document Object Model) 좀 더 살펴보기
+* 웹 브라우저 자체를 제어해야 한다면 window 객체 살펴보기 ex) 웹 브라우저의 화면 크기 알아내기
+* 웹 페이지를 리로드하지 않고 정보를 변경하고 싶다면 ajax
+* 웹 페이지가 리로드되어도 현재 상태 유지하고 싶다면 cookie
+* 인터넷이 끊겨도 동작하는 웹페이지 -> offline web application
+* 화상통신 웹앱 -> webRTC
+* 사용자의 음성 인식, 음성으로 정보 전달 -> speech로 시작하는 API들
+* 3차원 그래픽 -> webGL
+* 가상현실 -> webVR
+
 
 ### CSS Tips
 
