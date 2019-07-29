@@ -1,8 +1,7 @@
-### Tips
+### JavaScript Tips
 
 * onClick, onCharge etc.. -> event
 * 변수 앞에는 var을 써주는게 좋다
-
 
 
 ### CSS Tips
@@ -16,3 +15,6 @@
     document.querySelector('body').style.color = 'white';
   ">
 ```
+
+### HTML Tips
+* '<'같은 경우 &lt;로 써준다
