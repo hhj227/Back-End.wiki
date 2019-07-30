@@ -273,3 +273,6 @@ The area of a circle of radius 4 is 50.26548245743669
 * UI와 API
     * Application Programming Interface의 약자로 프로그램이 동작하는 환경을 제어하기 위해서 환경에서 제공되는 조작 장치
 [컴퓨터공학 산업의 심연](https://github.com/hhj227/Back-End/blob/master/img/structure.png)
+    * Javascript API 문서: MDN MSDN API
+    * 호스트 환경 API 문서: webAPI(MDN), nodejs, Google Apps Script
+
