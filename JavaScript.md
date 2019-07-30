@@ -169,3 +169,44 @@ li.pop(); // 배열 끝의 원소 제거
 li.sort(); // 정렬
 li.reverse(); // 역순 정렬
 ```
+* 객체
+    * 배열은 아이템에 대한 식별자로 숫자를 사용한다. 인덱스로 문자를 사용하고 싶다면 객체(dictionary)를 사용해야 한다.
+    * 다른 언어에서는 연관배열(associative array) 또는 맵( map), 딕셔너리(Dictionary)라는 데이터 타입이 객체에 해당
+    * 객체 생성
+```js
+var grades = {'egoing': 10, 'k8805': 6, 'sorialgi': 80};
+
+var grades = new Object();
+grades['egoing'] = 10;
+grades['k8805'] = 6;
+grades['sorialgi'] = 80;
+
+grades.sorialgi
+
+var grades = {'egoing': 10, 'k8805': 6, 'sorialgi': 80};
+for(key in grades) {
+    document.write("key : "+key+" value : "+grades[key]+"<br />");
+}
+
+//배열의 경우
+var arr = ['a', 'b', 'c'];
+for(var name in arr){
+    console.log(name); // 0 1 2
+}
+for(var name in arr){
+    console.log(arr[name]); // a b c
+}
+
+// 객체에는 객체를 담을수도 있고, 함수도 담을 수 있다. Javascript에서는 함수도 일종의 값이기 때문
+// 객체의 함수에서 쓰이는 this는 함수가 속해있는 객체를 가르킨다
+var grades = {
+    'list': {'egoing': 10, 'k8805': 6, 'sorialgi': 80},
+    'show' : function(){
+        for(var name in this.list){
+            document.write(name+':'+this.list[name]+"<br />");
+        }
+    }
+};
+grades.show();
+```
+
