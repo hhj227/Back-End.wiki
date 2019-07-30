@@ -172,8 +172,8 @@ li.reverse(); // 역순 정렬
 * 객체
     * 배열은 아이템에 대한 식별자로 숫자를 사용한다. 인덱스로 문자를 사용하고 싶다면 객체(dictionary)를 사용해야 한다.
     * 다른 언어에서는 연관배열(associative array) 또는 맵( map), 딕셔너리(Dictionary)라는 데이터 타입이 객체에 해당
-    * 객체 생성
 ```js
+//객체 생성 방법
 var grades = {'egoing': 10, 'k8805': 6, 'sorialgi': 80};
 
 var grades = new Object();
@@ -210,3 +210,65 @@ var grades = {
 grades.show();
 ```
 
+* 모듈
+    * _코드를 작은 파일로 분리_
+    * 자주 사용되는 코드를 별도의 파일로 만들어서 필요할 때마다 재활용할 수 있다.
+    * 코드를 개선하면 이를 사용하고 있는 모든 애플리케이션의 동작이 개선된다.
+    * 코드 수정 시에 필요한 로직을 빠르게 찾을 수 있다.
+    * 필요한 로직만을 로드해서 메모리의 낭비를 줄일 수 있다.
+    * 한번 다운로드된 모듈은 웹브라우저에 의해서 저장되기 때문에 동일한 로직을 로드 할 때 시간과 네트워크 트래픽을 절약 할 수 있다. (브라우저에서만 해당)
+    * 순수한 자바스크립트에서는 모듈(module)이라는 개념이 분명하게 존재하지는 않는다. 하지만 자바스크립트가 구동되는 호스트 환경에 따라서 서로 다른 모듈화 방법이 제공되고 있다.
+```html
+<script src="greeting.js"></script> 
+// head 태그 안에 넣어준다
+// 브라우저는 src 속성에 있는 파일을 다운로드해서 실행시킨다. 
+```
+    * Node.js에서의 모듈의 로드
+```js
+// node.circle.js (로드될 대상)
+var PI = Math.PI;
+  
+exports.area = function (r) {
+return PI * r * r;
+};
+
+// node.demo.js (로드의 주체)
+var circle = require('./node.circle.js');
+console.log( 'The area of a circle of radius 4 is '
+           + circle.area(4));
+```
+```
+// 실행결과
+F:\BitNami\wampstack-5.4.22-0\apache2\htdocs\javascript\module>node node.demo.js
+The area of a circle of radius 4 is 50.26548245743669
+```
+
+    * [jQuery](https://jquery.com/download/) : development version download
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+</head>
+<body>
+    <ul id="list">
+        <li>empty</li>
+        <li>empty</li>
+        <li>empty</li>
+        <li>empty</li>
+    </ul>
+    <input type="button" id="execute_btn" value="execute" />
+    <script type="text/javascript">
+        $('#execute_btn').click(function(){
+            $('#list li').text('Coding Everybody');
+        });
+    </script>
+</body>
+</html>
+```
+* UI와 API
+    * Application Programming Interface의 약자로 프로그램이 동작하는 환경을 제어하기 위해서 환경에서 제공되는 조작 장치
