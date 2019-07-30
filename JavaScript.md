@@ -331,3 +331,256 @@ var result = content.replace(urlPattern, function(url){
 });
 console.log(result); // 생활코딩 : <a href="http://opentutorials.org/course/1">http://opentutorials.org/course/1</a> 입니다. 네이버 : <a href="http://naver.com">http://naver.com</a> 입니다. 
 ```
+
+### 함수
+
+* 유효범위(scope): 변수의 수명
+    * 변수를 선언할때는 var을 꼭 써주는 것이 바람직하다
+    * 분명한 이유없이 전역변수 선언하지 말기
+```js
+//지역변수의 사용
+// 01234
+function a (){
+    var i = 0;
+}
+for(var i = 0; i < 5; i++){
+    a();
+    document.write(i);
+}
+
+//전역변수의 사용
+//무한반복 발생
+function a (){
+    i = 0;
+}
+for(i = 0; i < 5; i++){
+    a();
+    document.write(i);
+}
+```
+    * 전역변수의 사용
+```js
+// 불가피하게 전역변수를 사용해야 하는 경우는 하나의 객체를 전역변수로 만들고 객체의 속성으로 변수를 관리하는 방법을 사용한다.
+MYAPP = {}
+MYAPP.calculator = {
+    'left' : null,
+    'right' : null
+}
+MYAPP.coordinate = {
+    'left' : null,
+    'right' : null
+}
+ 
+MYAPP.calculator.left = 10;
+MYAPP.calculator.right = 20;
+function sum(){
+    return MYAPP.calculator.left + MYAPP.calculator.right;
+}
+document.write(sum());
+
+//익명함수
+//로직 모듈화할때 많이 쓰임
+(function(){
+    var MYAPP = {}
+    MYAPP.calculator = {
+        'left' : null,
+        'right' : null
+    }
+    MYAPP.coordinate = {
+        'left' : null,
+        'right' : null
+    }
+    MYAPP.calculator.left = 10;
+    MYAPP.calculator.right = 20;
+    function sum(){
+        return MYAPP.calculator.left + MYAPP.calculator.right;
+    }
+    document.write(sum());
+}())
+```
+    * 자바스크립트의 지역변수는 함수에서만 유효하다.
+```js
+for(var i = 0; i < 1; i++){
+    var name = 'coding everybody';
+}
+alert(name); //허용됨 -> 결과값 coding everybody
+```
+    * 정적 유효범위(static scoping, lexical scoping): 함수가 선언된 시점에서의 유효범위를 갖게 됨
+```js
+var i = 5;
+ 
+function a(){
+    var i = 10;
+    b();
+}
+ 
+function b(){
+    document.write(i); // 답은 5
+}
+ 
+a();
+```
+
+* 값으로서의 함수와 콜백
+    * JavaScript에서는 함수도 객체다. 다시 말해서 일종의 값이다.
+    * 변수에 저장될 수도 있고 객체의 value에 담길수도 있다(메소드). 다른 함수의 인자로 전달될 수도 있다.
+```js
+function a(){}
+
+a = {
+    b:function(){
+    }
+};
+
+function cal(func, num){
+    return func(num)
+}
+function increase(num){
+    return num+1
+}
+function decrease(num){
+    return num-1
+}
+alert(cal(increase, 1));
+alert(cal(decrease, 1));
+```
+    * 리턴값으로 사용
+```js
+function cal(mode){
+    var funcs = {
+        'plus': function(left, right){return left+right},
+        'minus': function(left, right){return left-right}
+    }
+    return funcs[mode];
+}
+alert(cal('plus')(2,1));
+alert(cal('minus')(2,1));
+```
+    * 배열의 값으로 사용
+```js
+var process = [
+    function(input){ return input + 10;},
+    function(input){ return input * input;},
+    function(input){ return input / 2;}
+];
+var input = 1;
+for(var i = 0; i < process.length; i++){
+    input = process[i](input);
+}
+alert(input);
+```
+    * 콜백: 다른 코드의 인수로서 넘겨주는 실행 가능한 코드
+```js
+function sortNumber(a,b){
+    return a-b;
+}
+var numbers = [20, 10, 9,8,7,6,5,4,3,2,1];
+alert(numbers.sort(sortNumber));
+```
+    * 비동기처리: 시간이 오래걸리는 작업이 있을 때 이 작업이 완료된 후에 처리해야 할 일을 콜백으로 지정하면 해당 작업이 끝났을 때 미리 등록한 작업을 실행하도록 할 수 있다 ex) Ajax(Asynchronous JavaScript and XML)
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+</head>
+<body>
+<script type="text/javascript">
+    $.get('./datasource.json.js', function(result){
+        console.log(result);
+    }, 'json');
+</script>
+</body>
+</html>
+```
+* 클로저(closure): 내부함수가 외부함수의 맥락(context)에 접근할 수 있는 것, 내부함수는 외부함수의 지역변수에 접근할 수 있다
+```js
+// 결과 -> coding everybody
+function outter(){
+    var title = 'coding everybody';  
+    function inner(){        
+        alert(title);
+    }
+    inner();
+}
+outter();
+
+// 매커니즘 클로저: 내부함수는 외부함수의 지역변수에 접근 할 수 있는데 외부함수의 실행이 끝나서 외부함수가 소멸된 이후에도 내부함수가 외부함수의 변수에 접근 할 수 있다
+// 클로저란 내부함수가 외부함수의 지역변수에 접근 할 수 있고, 외부함수는 외부함수의 지역변수를 사용하는 내부함수가 소멸될 때까지 소멸되지 않는 특성을 의미한다.
+function outter(){
+    var title = 'coding everybody';  
+    return function(){        
+        alert(title);
+    }
+}
+inner = outter();
+inner();
+
+
+//
+function factory_movie(title){
+    return {
+        get_title : function (){
+            return title;
+        },
+        set_title : function(_title){
+            title = _title
+        }
+    }
+}
+ghost = factory_movie('Ghost in the shell');
+matrix = factory_movie('Matrix');
+ 
+alert(ghost.get_title());
+alert(matrix.get_title());
+ 
+ghost.set_title('공각기동대');
+ 
+alert(ghost.get_title());
+alert(matrix.get_title());
+```
+
+1. 클로저는 객체의 메소드에서도 사용할 수 있다. 위의 예제는 함수의 리턴값으로 객체를 반환하고 있다. 이 객체는 메소드 get_title과 set_title을 가지고 있다. 이 메소드들은 외부함수인 factory_movie의 인자값으로 전달된 지역변수 title을 사용하고 있다.
+
+2. 동일한 외부함수 안에서 만들어진 내부함수나 메소드는 외부함수의 지역변수를 공유한다. 17행에서 실행된 set_title은 외부함수 factory_movie의 지역변수 title의 값을 '공각기동대'로 변경했다. 19행에서 ghost.get_title();의 값이 '공각기동대'인 것은 set_title와 get_title 함수가 title의 값을 공유하고 있다는 의미다.
+
+3. 그런데 똑같은 외부함수 factory_movie를 공유하고 있는 ghost와 matrix의 get_title의 결과는 서로 각각 다르다. 그것은 외부함수가 실행될 때마다 새로운 지역변수를 포함하는 클로저가 생성되기 때문에 ghost와 matrix는 서로 완전히 독립된 객체가 된다.
+
+4. factory_movie의 지역변수 title은 2행에서 정의된 객체의 메소드에서만 접근 할 수 있는 값이다. 이 말은 title의 값을 읽고 수정 할 수 있는 것은 factory_movie 메소드를 통해서 만들어진 객체 뿐이라는 의미다. JavaScript는 기본적으로 Private한 속성을 지원하지 않는데, 클로저의 이러한 특성을 이용해서 Private한 속성을 사용할 수 있게된다.
+    * var은 함수 밖에서 전역변수로 취급된다. let은 반복문에서 쓰여도 지역변수로 취급된다.
+```js
+//결과값: 55555
+var arr = []
+for(var i = 0; i < 5; i++){
+    arr[i] = function(){
+        return i;
+    }
+}
+for(var index in arr) {
+    console.log(arr[index]());
+}
+
+//결과값: 01234
+var arr = []
+for(var i = 0; i < 5; i++){
+    arr[i] = function(id) {
+        return function(){
+            return id;
+        }
+    }(i);
+}
+for(var index in arr) {
+    console.log(arr[index]());
+}
+
+// 01234
+var arr = []
+        for(let i=0;i<5;i++){
+            arr[i] = function(){
+                return i
+            }
+        }
+        for(var index in arr){
+            console.log(arr[index]());
+        }
+```
