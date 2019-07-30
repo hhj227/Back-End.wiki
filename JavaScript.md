@@ -128,3 +128,44 @@ var Links = {
     }
   ">
 ```
+
+
+# JavaScript
+
+### Basic
+
+* 크롬 요소 검사: cmd alt J
+* ===는 서로 같은 수를 표현하고 있더라도 데이터 형이 같은 경우에만 같다고 판단
+* == 연산자 대신 === 연산자를 쓰는 것을 강력하게 권한다
+* return은 결과를 반환하는 것 외에 함수를 중지시키는 역할도 한다
+* 변수에 함수를 담을수도 있다
+```js
+var numbering = function (){
+    i = 0;
+    while(i < 10){
+        document.write(i);
+        i += 1;
+    }   
+}
+numbering();
+```
+* 배열의 크기: arr.length
+* 배열 조작
+```js
+li.push('f'); // 한 개의 원소 삽입
+li = li.concat(['f', 'g']); // 복수의 원소 삽입
+li.unshift('z'); // 배열의 시작점에 원소 추가
+
+var li = ['a', 'b', 'c', 'd', 'e'];
+li.splice(2, 0, 'B'); // 첫번째 인자에 해당하는 원소부터 두번째 인자에 해당하는 원소의 숫자만큼의 값을 배열로부터 제거한 후에 리턴. 그리고 세번째 인자부터 전달된 인자들을 첫번째 인자의 원소 뒤에 추가한다.
+var alert(li); // ['a', 'b', 'B', 'c', 'd', 'e']
+
+var li = ['a', 'b', 'c', 'd', 'e'];
+li.splice(2, 2, 'B');
+alert(li); // ['a', 'b', 'B', 'e']
+
+li.shift(); // 배열의 첫번째 원소 제거
+li.pop(); // 배열 끝의 원소 제거
+li.sort(); // 정렬
+li.reverse(); // 역순 정렬
+```
