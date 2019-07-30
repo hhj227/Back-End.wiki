@@ -272,7 +272,62 @@ The area of a circle of radius 4 is 50.26548245743669
 ```
 * UI와 API
     * Application Programming Interface의 약자로 프로그램이 동작하는 환경을 제어하기 위해서 환경에서 제공되는 조작 장치
-[컴퓨터공학 산업의 심연](https://github.com/hhj227/Back-End/blob/master/img/structure.png)
+![컴퓨터공학 산업의 심연](https://github.com/hhj227/Back-End/blob/master/img/structure.png)
     * Javascript API 문서: MDN MSDN API
     * 호스트 환경 API 문서: webAPI(MDN), nodejs, Google Apps Script
+* 정규표현식
+    * 컴파일 -> 실행
+```js
+var pattern = /a/; // 정규표현식 리터럴
+var pattern = new RegExp('a'); // 정규표현식 객체 생성자
+//둘 다 같은 결과를 냄
+```
+    * 정규표현식 작업: 추출 -> test -> 치환
+    * RegExp.exec(): 추출
+```js
+console.log(pattern.exec('abcdef')); // ["a"]
+console.log(pattern.exec('bcdefg')); // null
+```
+    * RegExp.test(): test
+```js
+console.log(pattern.test('abcdef')); // true
+cnosole.log(pattern.test('bcdefg')); // false
+```
+    * String.match(): RegExp.exec()와 비슷
+```js
+console.log('abcdef'.match(pattern)); // ["a"]
+console.log('bcdefg'.match(pattern)); // null
+```
+    * String.replace(): 치환
+```js
+console.log('abcdef'.replace(pattern, 'A'));  // Abcdef
+```
+    * 옵션 i: 대소문자 구분x
+```js
+var xi = /a/;
+console.log("Abcde".match(xi)); // null
+var oi = /a/i;
+console.log("Abcde".match(oi)); // ["A"];
+```
+    * 옵션 g: 검색된 모든 결과 리턴
+```js
+var xg = /a/;
+console.log("abcdea".match(xg));
+var og = /a/g;
+console.log("abcdea".match(og));
+//ig를 쓸수도 있음 -> 대소문자 구분 안하며 검색된 모든 결과 리턴
+```
+    * 괄호 안의 패턴을 변수처럼 재사용
+```js
+var pattern = /(\w+)\s(\w+)/;
+var str = "coding everybody";
+var result = str.replace(pattern, "$2, $1");
+console.log(result); //everybody, coding
 
+var urlPattern = /\b(?:https?):\/\/[a-z0-9-+&@#\/%?=~_|!:,.;]*/gim;
+var content = '생활코딩 : http://opentutorials.org/course/1 입니다. 네이버 : http://naver.com 입니다. ';
+var result = content.replace(urlPattern, function(url){
+    return '<a href="'+url+'">'+url+'</a>';
+});
+console.log(result); // 생활코딩 : <a href="http://opentutorials.org/course/1">http://opentutorials.org/course/1</a> 입니다. 네이버 : <a href="http://naver.com">http://naver.com</a> 입니다. 
+```
