@@ -631,3 +631,261 @@ delete o1.sum();
 _객체란? 변수랑 메소드를 그룹핑한 것_
 * 객체 지향 프로그래밍에서 기대할 수 있는 점: 재활용성
 * 현실 세계를 사용자 중심적으로 필요한 관점만 뽑아서 객체를 만든다. 소프트웨어의 추상화
+
+* 생성자
+```js
+//생성자 함수는 일반함수와 구분하기 위해서 첫글자를 대문자로 표시한다.
+function Person(name){
+    this.name = name;
+    this.introduce = function(){
+        return 'My name is '+this.name; 
+    }   
+}
+var p1 = new Person('egoing');
+document.write(p1.introduce()+"<br />");
+ 
+var p2 = new Person('leezche');
+document.write(p2.introduce());
+```
+* 전역객체
+모든 객체는 전역객체의 property이다.
+객체를 명시하지 않으면 암시적으로 window의 프로퍼티로 간주된다.
+전역객체의 이름도 호스트환경에 따라서 다른데, 웹브라우저에서 전역객체는 window이지만 node.js에서는 global이다. 
+```js
+function func(){
+    alert('Hello?');    
+}
+func();
+window.func(); // window는 객체, func는 자동적으로 window의 method
+
+var o = {'func':function(){
+    alert('Hello?');
+}}
+o.func();
+window.o.func();
+```
+* this
+this는 함수 내에서 함수 호출 맥락(context)를 의미
+```js
+function func(){
+    if(window === this){
+        document.write("window === this");
+    }
+}
+func(); 
+```
+객체의 소속인 메소드의 this는 그 객체를 가르킨다. 
+```js
+var o = {
+    func : function(){
+        if(o === this){
+            document.write("o === this");
+        }
+    }
+}
+o.func();  
+```
+함수를 호출했을 때와 new를 이용해서 생성자를 호출했을 때의 차이
+```js
+var funcThis = null; 
+ 
+function Func(){
+    funcThis = this;
+}
+var o1 = Func();
+if(funcThis === window){
+    document.write('window <br />');
+}
+ 
+var o2 = new Func();
+if(funcThis === o2){
+    document.write('o2 <br />');
+}
+```
+생성자는 빈 객체를 만든다. 그리고 이 객체내에서 this는 만들어진 객체를 가르킨다. 이것은 매우 중요한 사실이다. 생성자가 실행되기 전까지는 객체는 변수에도 할당될 수 없기 때문에 this가 아니면 객체에 대한 어떠한 작업을 할 수 없기 때문이다. 
+```js
+function Func(){
+    document.write(o);  //output: undefined
+}
+var o = new Func();
+```
+함수리터럴: 이름 없이 몸체만 있는 함수
+객체리터럴: var obj = {}; new Object();
+보통 객체지향언어에서의 객체-메소드 관계: 객체(master)-메소드(slave)
+javascript에서는 메소드가 누구의 소속이냐에 따라 this의 값이 그 소속 객체를 가르킨다.
+함수의 메소드인 apply, call을 이용하면 this의 값을 제어할 수 있다. 
+```js
+var o = {}
+var p = {}
+function func(){
+    switch(this){
+        case o:
+            document.write('o<br />');
+            break;
+        case p:
+            document.write('p<br />');
+            break;
+        case window:
+            document.write('window<br />');
+            break;          
+    }
+}
+func();
+func.apply(o);
+func.apply(p);
+```
+* 상속
+Programmer가 Person의 기능을 상속하고 있는 것이다. 단순히 똑같은 기능을 갖게 되는 것이라면 상속의 의의는 사라질 것이다. 부모의 기능을 계승 발전할 수 있는 것이 상속의 가치다.
+```js
+function Person(name){
+    this.name = name;  
+}
+Person.prototype.name=null;
+Person.prototype.introduce = function(){
+    return 'My name is '+this.name; 
+}
+function Programmer(name){
+    this.name = name;
+}
+Programmer.prototype = new Person();
+Programmer.prototype.coding = function(){
+    return "coding everyday";
+}
+var p1 = new Programmer('egoing');
+document.write(p1.introduce()+"<br />");
+document.write(p1.coding());
+```
+* prototype
+prototype은 말 그대로 객체의 원형이라고 할 수 있다. 함수는 객체다. 그러므로 생성자로 사용될 함수도 객체다. 객체는 프로퍼티를 가질 수 있는데 prototype이라는 프로퍼티는 그 용도가 약속되어 있는 특수한 프로퍼티다. prototype에 저장된 속성들은 생성자를 통해서 객체가 만들어질 때 그 객체에 연결된다. 
+```js
+// prototype chain
+/* 생성자 Sub를 통해서 만들어진 객체 o가 Ultra의 프로퍼티 ultraProp에 접근 가능한 것은 prototype 체인으로 Sub와 Ultra가 연결되어 있기 때문이다. 내부적으로는 아래와 같은 일이 일어난다.
+
+객체 o에서 ultraProp를 찾는다.
+없다면 Sub.prototype.ultraProp를 찾는다.
+없다면 Super.prototype.ultraProp를 찾는다.
+없다면 Ultra.prototype.ultraProp를 찾는다.
+
+prototype는 객체와 객체를 연결하는 체인의 역할을 하는 것이다.
+*/
+function Ultra(){}
+Ultra.prototype.ultraProp = true;
+ 
+function Super(){}
+Super.prototype = new Ultra();
+ 
+function Sub(){}
+Sub.prototype = new Super();
+ 
+var o = new Sub();
+console.log(o.ultraProp);
+```
+* 표준 내장 객체의 확장
+Object, Function, Array, String, Boolean, Number, Math, Date, RegExp
+    * 배열 확장
+```js
+// 랜덤한 값 추출
+var arr = new Array('seoul','new york','ladarkh','pusan', 'Tsukuba');
+function getRandomValueFromArray(haystack){
+    var index = Math.floor(haystack.length*Math.random());
+    return haystack[index]; 
+}
+console.log(getRandomValueFromArray(arr));
+
+//
+Array.prototype.rand = function(){
+    var index = Math.floor(this.length*Math.random());
+    return this[index];
+}
+var arr = new Array('seoul','new york','ladarkh','pusan', 'Tsukuba');
+console.log(arr.rand());
+```
+* Object
+Object는 모든 객체의 prototype이 된다. 아무것도 상속받지 않는 순수한 객체이며 생성자 함수이다.
+[Object API](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference)
+
+ex) Object.prototype.toString() = function(){};
+어떠한 메소드가 프로토타입 소속이라는 것은 Object 생성자 함수를 통해서 new Object();를 실행시키는 순간에 어떤 객체를 만들고 그 객체는 바로 우리가 호출하는 생성자에 프로토타입이라고 하는 특수한 property에 저장되어 있는 객체를 원형으로 하는 객체가 생성된다. 그렇게 생성된 객체는 toString이라는 메소드를 사용할 수 있게 된다.
+```js
+var o = new Object();
+console.log('o.toString()', o.toString());
+```
+object.prototype 밑에 있는 메소드는 모든 객체들이 상속받는 공통의 기능이 된다.
+    * object 확장
+```js
+Object.prototype.contain = function(neddle) {
+    for(var name in this){
+        if(this[name] === neddle){
+            return true;
+        }
+    }
+    return false;
+}
+var o = {'name':'egoing', 'city':'seoul'}
+console.log(o.contain('egoing'));
+var a = ['egoing','leezche','grapittie'];
+console.log(a.contain('leezche'));
+```
+* 데이터 타입
+숫자, 문자열, 불리언, null, undefined
+객체가 아닌 데이터 타입을 원시 데이터 타입(primitive type)이라고 한다. 그 외의 모든 데이터 타입들은 객체다. 
+    * 래퍼 객체(wrapper object): 필요한 기능성을 객체지향적으로 제공해야 하는 필요 또한 있기 때문에 원시 데이터 형을 객체처럼 다룰 수 있도록 하기 위한 객체를 자바스크립트는 제공
+문자열은 분명히 프로퍼티와 메소드가 있다. 그렇다면 객체다. 그런데 왜 문자열이 객체가 아니라고 할까? 그것은 내부적으로 문자열이 원시 데이터 타입이고 문자열과 관련된 어떤 작업을 하려고 할 때 자바스크립트는 임시로 문자열 객체를 만들고 사용이 끝나면 제거하기 때문이다. 이러한 처리는 내부적으로 일어난다. 
+```js
+var str = 'coding';
+console.log(str.length);        // 6
+console.log(str.charAt(0));     // "C"
+
+var str = 'coding';
+str.prop = 'everybody';
+console.log(str.prop);      // undefined
+```
+wrapper 객체가 있는 것: 숫자, 문자열, 불리언
+wrapper 객체가 없는 것: null, undefined
+```js
+//복제
+var a = 1;
+var b = a;
+b = 2;
+console.log(a); // 1
+
+//참조: 변수 b와 변수 a에 담긴 객체는 같다
+var a = {'id':1};
+var b = a;
+b.id = 2;
+console.log(a.id);  // 2
+```
+심볼릭 링크를 통해서 만든 파일은 원본 파일에 대한 주소 값이 담겨 있다. 프로그래밍에서 광범위하게 사용하는 라이브러리라는 개념도 일종의 참조라고 할 수 있다. 
+```js
+a = 1;
+
+a = {'id': 1}
+```
+객체를 다른 말로는 참조 데이터 형(참조 자료형)이라고도 부른다. 기본 데이터형은 복제 되지만 참조 데이터형은 참조된다. 
+    * 메소드의 매개변수의 경우
+```js
+// 원시 데이터 타입
+var a = 1;
+function func(b){
+    b = 2;
+}
+func(a);
+console.log(a); //1
+
+// 참조 데이터 타입
+// 함수 func의 파라미터 b로 전달된 값은 객체 a이다. **(b = a)** b를 새로운 객체로 대체하는 것은 (b = {'id':2}) b가 가르키는 객체를 변경하는 것이기 때문에 객체 a에 영향을 주지 않는다.
+var a = {'id':1};
+function func(b){
+    b = {'id':2};
+}
+func(a);
+console.log(a.id);  // 1
+
+//파라미터 b는 객체 a의 레퍼런스. 속성이 소속된 객체를 대상으로 수정 작업한 것이어서 b의 변경이 a에 영향을 미친다.
+var a = {'id':1};
+function func(b){
+    b.id = 2;
+}
+func(a);
+console.log(a.id);  // 2
+
