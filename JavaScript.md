@@ -584,3 +584,50 @@ var arr = []
             console.log(arr[index]());
         }
 ```
+* arguments
+    * arguments는 함수안에서 사용할 수 있도록 그 이름이나 특성이 약속되어 있는 일종의 배열이다. 
+    * 몇개의 인자가 들어올지 알 수 없는 경우에는 함수 파라미터 들어갈 곳을 비워놓는다
+    * 매개변수와 관련된 두가지 수가 있다. 하나는 함수.length, 다른 하나는 arguments.length이다. arguments.length는 함수로 전달된 실제 인자의 수를 의미하고, 함수.length는 함수에 정의된 인자의 수를 의미한다. 
+```js
+function sum(){
+    var i, _sum = 0;    
+    for(i = 0; i < arguments.length; i++){
+        document.write(i+' : '+arguments[i]+'<br />');
+        _sum += arguments[i];
+    }   
+    return _sum;
+}
+document.write('result : ' + sum(1,2,3,4));
+```
+    * Function.apply, Function.call
+```js
+function sum(arg1, arg2){
+    return arg1+arg2;
+}
+alert(sum.apply(null, [1,2]))
+
+o1 = {val1:1, val2:2, val3:3}
+o2 = {v1:10, v2:50, v3:100, v4:25}
+function sum(){
+    var _sum = 0;
+    for(name in this){ // this는 o1, o2가 된다
+        _sum += this[name];
+    }
+    return _sum;
+}
+// 만약 apply의 첫번째 인자로 null을 전달하면 apply가 실행된 함수 인스턴스는 전역객체(브라우저에서는 window)를 맥락으로 실행되게 된다.
+alert(sum.apply(o1)) // 6
+alert(sum.apply(o2)) // 185
+
+// 객체 Function의 메소드 apply의 첫번째 인자는 함수가 실행될 맥락이다. 이렇게 생각하자. sum.apply(o1)은 함수 sum을 객체 o1의 메소드로 만들고 sum을 호출한 후에 sum을 삭제한다.
+// sum의 o1 소속의 메소드가 된다는 것은 이렇게 바꿔 말할 수 있다. 함수 sum에서 this의 값이 전역객체가 아니라 o1이 된다는 의미다. 일반적인 객체지향 언어에서는 하나의 객체에 소속된 함수는 그 객체의 소유물이 된다. 하지만 JavaScript에서 함수는 독립적인 객체로서 존재하고, apply나 call 메소드를 통해서 다른 객체의 소유물인 것처럼 실행할 수 있다.
+
+o1.sum = sum;
+alert(o1.sum());
+delete o1.sum();
+```
+
+### 객체
+_객체란? 변수랑 메소드를 그룹핑한 것_
+* 객체 지향 프로그래밍에서 기대할 수 있는 점: 재활용성
+* 현실 세계를 사용자 중심적으로 필요한 관점만 뽑아서 객체를 만든다. 소프트웨어의 추상화
