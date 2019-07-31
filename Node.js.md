@@ -246,6 +246,8 @@ pm2 stop main.js
 pm2 monit
 pm2 start main.js --watch //코드 수정시 자동 재실행
 pm2 log // 문제가 있을때 문제점을 보여줌
+pm2 kill
+pm2 start main.js --watch --ignore-watch="data/* sessions/*"  --no-daemon // pm2를 실행하면서 로그가 출력되도록 합니다. (--no-daemon) 또 특정 디랙토리에 대한 watch를 하지 않도록 하는 방법
 ```
 status: online ➡️ 지금 실행중
 localhost로 들어가면 창이 뜬다
@@ -284,4 +286,3 @@ npm install -S sanitize-html // -s: 작은 부품으로 받는 것
 * framework
 * module API
 * nodejs awesome
-
