@@ -280,8 +280,8 @@ npm install -S sanitize-html // -s: 작은 부품으로 받는 것
 ```
 
 ## 12. 더 공부해 볼 것
-database
-framework
-module API
-nodejs awesome
+* database
+* framework
+* module API
+* nodejs awesome
 
