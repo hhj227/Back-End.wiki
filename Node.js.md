@@ -254,3 +254,20 @@ localhost로 들어가면 창이 뜬다
 pm2 delete main
 pm2 start main.js --watch --ignore-watch="data/*" //data폴더의 파일 변경 무시
 ```
+
+## 10. 모듈
+코드를 정리정돈하는 가장 큰 도구
+```js
+//mpart.js
+var M = {
+  v:'v',
+  f:function(){
+    console.log(this.v);
+  }
+}
+ 
+module.exports = M;
+//muse.js
+var part = require('./mpart.js');
+part.f();
+```
