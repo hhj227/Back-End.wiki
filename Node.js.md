@@ -163,3 +163,90 @@ app.listen(3000);
 ## 6. 콘솔에서의 입력값
 
 output <- program <- input(parameter: 입력되는 정보의 형식, argument: 그 형식에 맞게 실제로 입력한 값)
+```
+console.log(args)
+⬇️
+[ 'node runtime 위치'
+  '파일의 경로'
+  '입력한 값' ]
+```
+
+```js
+var args = process.argv;
+console.log(args);
+console.log('A');
+console.log('B');
+if(args[2] === '1'){
+  console.log('C1');
+} else {
+  console.log('C2');
+}
+console.log('D');
+```
+'node syntax/conditional.js 1'이라고 터미널에 치면 C1이 나온다
+
+
+## 7. 파일 목록 알아내기
+```js
+const testFolder = './data/';
+const fs = require('fs');
+
+fs.readdir(testFolder, (err, filelist) => {
+  console.log(filelist);
+});
+```
+
+## 8. Node.js 비동기 처리
+```js
+//sync
+var fs = require('fs');
+
+console.log('A');
+var result = fs.readFileSync('syntax/sample.txt', 'utf8');
+console.log(result);
+console.log('C');
+
+// output -> ABC
+
+//async
+var fs = require('fs');
+
+console.log('A');
+fs.readFile('syntax/sample.txt', 'utf8', function(err, result){. // 'B'
+    console.log(result);
+});
+console.log('C');
+
+//output-> ACB
+
+
+//callback
+var a = function(){
+    console.log('A');
+}
+
+function slowFunc(callback){
+    callback();
+}
+
+slowFunc(a);
+```
+
+## 9. 패키지 매니저 npm, ㅍ로세스 매니저 pm2
+
+[pm2](https://pm2.keymetrics.io)
+```
+npm install pm2 -g
+```
+-g: 내가 설치하는 프로그램은 독립된 소프트웨어여서 이 컴퓨터 어디에서든 사용할 수 있어야 한다
+
+```
+pm2 start main.js
+pm2 stop main.js
+pm2 monit
+pm2 start main.js --watch //코드 수정시 자동 재실행
+pm2 log // 문제가 있을때 문제점을 보여줌
+```
+status: online ➡️ 지금 실행중
+localhost로 들어가면 창이 뜬다
+
