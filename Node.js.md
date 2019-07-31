@@ -250,3 +250,7 @@ pm2 log // 문제가 있을때 문제점을 보여줌
 status: online ➡️ 지금 실행중
 localhost로 들어가면 창이 뜬다
 
+```
+pm2 delete main
+pm2 start main.js --watch --ignore-watch="data/*" //data폴더의 파일 변경 무시
+```
