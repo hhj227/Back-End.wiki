@@ -271,3 +271,17 @@ module.exports = M;
 var part = require('./mpart.js');
 part.f();
 ```
+
+## 11. Sanitize HTML
+[sanitize html](https://www.npmjs.com/package/sanitize-html)
+```
+npm init //create package.json
+npm install -S sanitize-html // -s: 작은 부품으로 받는 것
+```
+
+## 12. 더 공부해 볼 것
+database
+framework
+module API
+nodejs awesome
+
