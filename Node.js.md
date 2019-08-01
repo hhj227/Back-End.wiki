@@ -286,3 +286,12 @@ npm install -S sanitize-html // -s: 작은 부품으로 받는 것
 * framework
 * module API
 * nodejs awesome
+
+---
+# Node.js MySQL
+
+```
+npm install -S mysql 
+```
+s 붙이는 이유: 나중에 소스코드를 다른 곳에서 실행하거나 생성할때 패키지 안에 있는 내용을 바탕으로 mysql 쉽게 설치할 수 있기 때문
+
