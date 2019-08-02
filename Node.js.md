@@ -354,3 +354,11 @@ npm install body-parser --save
 npm install compression --save
 ```
 [writing middleware](http://expressjs.com/en/guide/writing-middleware.html)
+
+app.use(function(request,response,next){ // app.use는 미들웨어함수만 받는다.
+// next()는 다음 미들웨어를 실행한다.
+});
+
+app.get('*', function(request,response){ // app.get은 path('*')와 함수를 받는다.
+// post방식 접근에서는 실행되지않는다.
+});
