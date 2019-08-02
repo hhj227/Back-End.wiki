@@ -295,6 +295,27 @@ npm install -S mysql
 ```
 s 붙이는 이유: 나중에 소스코드를 다른 곳에서 실행하거나 생성할때 패키지 안에 있는 내용을 바탕으로 mysql 쉽게 설치할 수 있기 때문
 
-# MySQL Node.js
 db.js에 아이디, 비번을 남기는 것은 위험하다. .gitignore을 한다.
 db.tempalate.js 파일에 임시 아이디, 비번을 사용하고 나중에 서비스 실제로 쓸때 대체한다.
+
+---
+_더 공부해볼 것들_
+1. 검색 기능
+```
+<form method="get">
+
+2. 색인 기능
+검색 결과를 받는 쪽에서
+SELECT * FROM topic WHERE title="keyword";
+느린 경우 ➡️ 데이터베이스 색인 기능(index): 저장 공간 더 사용해야 하고 데이터 추가할때 좀 느려지지만 검색할때 속도는 엄청 빨라진다
+
+3. 정렬 기능
+SELECT * FROM topic order by id desc;
+
+4. 페이지 기능
+데이터가 얼마나 축적될지 어려운 시스템에서는 반드시 페이지 기능을 구현한다.
+SELECT * FROM topic LIMIT 0 OFFSET 20
+읽어올 데이터의 시작과 끝을 지정
+
+5. NoSQL
+```
