@@ -342,3 +342,15 @@ app.get('/page/:pageId', function(request, response) {
   response.send(request.params);
 });
 ```
+
+### Middleware
+미들웨어(middleware)는 응용 소프트웨어가 운영 체제로부터 제공받는 서비스 이외에 추가적으로 이용할 수 있는 서비스를 제공하는 컴퓨터 소프트웨어이다.
+[express body-parser](http://expressjs.com/en/resources/middleware/body-parser.html)
+```
+npm install body-parser --save
+```
+[express compression](https://github.com/expressjs/compression)
+```
+npm install compression --save
+```
+[writing middleware](http://expressjs.com/en/guide/writing-middleware.html)
