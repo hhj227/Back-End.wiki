@@ -319,3 +319,26 @@ SELECT * FROM topic LIMIT 0 OFFSET 20
 
 5. NoSQL
 ```
+
+# Express Framework
+
+### Routing
+```js
+//route, routing
+//app.get('/', (req, res) => res.send('Hello World!'))
+app.get('/', function(req, res) { 
+  return res.send('/');
+});
+```
+
+url path를 통해서 파라미터 전달
+```
+Route path: /users/:userId/books/:bookId
+Request URL: http://localhost:3000/users/34/books/8989
+req.params: { "userId": "34", "bookId": "8989" }
+
+
+app.get('/page/:pageId', function(request, response) { 
+  response.send(request.params);
+});
+```
