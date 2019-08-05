@@ -385,3 +385,10 @@ npm install --save helmet
 [database integration](http://expressjs.com/en/guide/database-integration.html)
 
 * 미들웨어
+
+---
+
+# 쿠키와 인증
+
+쿠키: 웹서버의 정보를 웹브라우저에 저장해서 개인화, 인증, 사용자 추적 등의 기능을 구현
+
