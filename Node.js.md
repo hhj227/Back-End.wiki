@@ -345,6 +345,7 @@ app.get('/page/:pageId', function(request, response) {
 
 ### Middleware
 미들웨어(middleware)는 응용 소프트웨어가 운영 체제로부터 제공받는 서비스 이외에 추가적으로 이용할 수 있는 서비스를 제공하는 컴퓨터 소프트웨어이다.
+미들웨어 함수는 요청 오브젝트(req), 응답 오브젝트 (res), 그리고 애플리케이션의 요청-응답 주기 중 그 다음의 미들웨어 함수 대한 액세스 권한을 갖는 함수입니다. 그 다음의 미들웨어 함수는 일반적으로 next라는 이름의 변수로 표시됩니다.
 [express body-parser](http://expressjs.com/en/resources/middleware/body-parser.html)
 ```
 npm install body-parser --save
@@ -362,3 +363,25 @@ app.use(function(request,response,next){ // app.use는 미들웨어함수만 받
 app.get('*', function(request,response){ // app.get은 path('*')와 함수를 받는다.
 // post방식 접근에서는 실행되지않는다.
 });
+
+#### 라우팅
+관리하는 페이지가 많아짐에 따라서 코드의 복잡도가 급격히 높아지게 됩니다. 복잡도를 낮추는 방법이 라우터이다.
+
+#### 보안
+[express security](http://expressjs.com/en/advanced/best-practice-security.html)
+```
+npm install --save helmet
+```
+
+#### express generator
+[generator](http://expressjs.com/en/starter/generator)
+
+## 더 공부해볼 것
+* 템플릿 엔진
+[pugjs](https://pugjs.org/api/getting-started.html)
+[express-using template engines](http://expressjs.com/en/guide/using-template-engines.html)
+
+* 데이터베이스
+[database integration](http://expressjs.com/en/guide/database-integration.html)
+
+* 미들웨어
