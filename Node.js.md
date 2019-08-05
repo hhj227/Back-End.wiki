@@ -392,3 +392,20 @@ npm install --save helmet
 
 쿠키: 웹서버의 정보를 웹브라우저에 저장해서 개인화, 인증, 사용자 추적 등의 기능을 구현
 
+쿠키 생성 방법
+```js
+    response.writeHead(200, {
+        'Set-Cookie' : ['yummy_cookie=choco','tasty_cookie=strawberry']
+    });
+```
+
+[npm cookie](https://www.npmjs.com/package/cookie)
+```
+npm install -s cookie
+```
+
+쿠키에 담긴 session id 값으로 로그인할 수 있다.
+
+Secure는 웹브라우저와 웹서버가 https로 통신하는 경우만 웹브라우저가 쿠키를 서버로 전송하는 옵션입니다.  
+HttpOnly는 자바스크립트의 document.cookie를 이용해서 쿠키에 접속하는 것을 막는 옵션입니다. 쿠키를 훔쳐가는 행위를 막기 위한 방법입니다. 
+
