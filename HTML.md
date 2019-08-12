@@ -266,6 +266,7 @@ localhost //result-> It works!
 
 
 ```
+[맥에서 아파치 돌리기](https://xho95.github.io/macos/apache/webserver/mod_wsgi/2016/10/02/Apache-WebServer.html)
 
 
 localhost와 같이 의미가 있는 이름을 도메인 네임(domain name), 127.0.0.1과 같이 번호로 되어 있는 것을 ip 주소(ip address)라고 부릅니다. 
@@ -287,5 +288,4 @@ http://는 HyperText Transfer Protocol의 약자입니다. Transfer는 전송이
 
 
 둘 다 내 컴퓨터를 가리킵니다. 하지만 전자는 자기 자신을 의미하는 일종의 대명사 같은 것이고, 후자는 저 주소에 해당하는 컴퓨터를 가리키는 고유 명사라고 할 수 있습니다.
-
 
