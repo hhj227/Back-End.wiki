@@ -2,6 +2,7 @@
 Hypertext Markup Language (HTML) is the standard markup language for <strong>creating <u>web</u> pages</strong> and web applications.
 ```
 
+```
 p 태그를 통해서 단락의 경계를 분명히 하면서
 CSS를 통해서 p 태그의 디자인을 자유롭게 변경할 수 있기 때문에
 br 태그 보다 p 태그가 더 좋은 선택입니다.
@@ -112,7 +113,7 @@ HTML을 의미론적으로 잘 사용한다면
 HTML은
 비즈니스적인 측면에서도 중요하지만,
 휴머니즘적인 측면에서도 중요한 기술입니다.
-
+```
 
 
 ### 태그 속성
