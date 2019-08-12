@@ -170,6 +170,11 @@ src는 속성
 target="_blank"는 새창에서 링크가 열리게 하는 것
 
 
+### 비디오
+```html
+<iframe width="560" height="315" src="https://www.youtube.com/embed/jSJM9iOiQ1g" frameborder="0" allowfullscreen></iframe>
+```
+
 ### 원시웹
 1990년 10월에
 웹페이지를 편집하는 프로그램을 만듭니다.
@@ -288,4 +293,3 @@ http://는 HyperText Transfer Protocol의 약자입니다. Transfer는 전송이
 
 
 둘 다 내 컴퓨터를 가리킵니다. 하지만 전자는 자기 자신을 의미하는 일종의 대명사 같은 것이고, 후자는 저 주소에 해당하는 컴퓨터를 가리키는 고유 명사라고 할 수 있습니다.
-
