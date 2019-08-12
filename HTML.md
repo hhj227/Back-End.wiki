@@ -237,3 +237,55 @@ http://info.cern.ch 라고
 
 요청하는 컴퓨터를 클라이언트 컴퓨터
 응답하는 컴퓨터를 서버 컴퓨터라고 부르기로 합니다.
+
+
+### 웹 호스팅
+
+github pages
+
+
+free static web hosting
+
+* https://bitballoon.com
+* http://neocities.org
+* Azure Blob
+* Google Cloud Storage
+* Amazon S3
+
+
+how to install apache http server (운영체제 이름)
+
+
+```
+<terminal>
+apachectl -v
+sudo apachectl start
+
+<browser>
+localhost //result-> It works!
+
+
+```
+
+
+localhost와 같이 의미가 있는 이름을 도메인 네임(domain name), 127.0.0.1과 같이 번호로 되어 있는 것을 ip 주소(ip address)라고 부릅니다. 
+
+
+http://127.0.0.1/index.html을 웹브라우저에 입력하면 웹브라우저는 같은 컴퓨터에 설치된 웹서버에게 index.html을 요청합니다. 웹서버는 웹페이지를 저장하기로 약속된 디렉토리인 htdocs에서 index.html 파일의 코드를 읽어서 웹브라우저에게 전송합니다. 웹서버는 코드를 해석해서 화면에 웹페이지를 표시합니다.
+
+
+:8080은 포트(port)라는 것입니다. 8080이 붙은 이유는 맥에는 기본적으로 웹서버가 설치되어 있기 때문에 웹서버에 접속했을 때 기존의 웹서버와 Bitnami를 이용해서 설치한 웹서버를 구별하기 위해서 나중에 설치한 웹서버에 포트 번호를 8080으로 부여한 것입니다. 기존의 웹서버는 포트 번호가 80입니다만, 웹서버의 포트 번호는 기본적으로 80을 쓰기로 약속했기 때문에 80을 붙이지 않아도 80으로 간주하고 있는 것입니다. 자주 방문하는 웹사이트에 주소 뒤에 :80을 붙여보세요. wikipedia.com:80 접속이 될 거에요. 80 외에 다른 숫자를 하면 오류가 납니다.
+
+
+http://는 HyperText Transfer Protocol의 약자입니다. Transfer는 전송이라는 뜻입니다. 즉 웹페이지를 전송하기 위해서 만든 통신 규약이라는 뜻입니다. 주소창에 입력된 주소가 http://로 시작하면 웹브라우저는 http 통신규약에 따라서 웹서버에 접속하게 됩니다. file://로 시작하면 웹브라우저는 파일을 직접 열어서 보여줍니다.
+
+
+
+아래 두 주소를 비교해 봅시다.
+* 127.0.0.1
+* 192.168.0.13
+
+
+둘 다 내 컴퓨터를 가리킵니다. 하지만 전자는 자기 자신을 의미하는 일종의 대명사 같은 것이고, 후자는 저 주소에 해당하는 컴퓨터를 가리키는 고유 명사라고 할 수 있습니다.
+
+
