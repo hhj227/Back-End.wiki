@@ -409,3 +409,10 @@ npm install -s cookie
 Secure는 웹브라우저와 웹서버가 https로 통신하는 경우만 웹브라우저가 쿠키를 서버로 전송하는 옵션입니다.  
 HttpOnly는 자바스크립트의 document.cookie를 이용해서 쿠키에 접속하는 것을 막는 옵션입니다. 쿠키를 훔쳐가는 행위를 막기 위한 방법입니다. 
 
+
+## Session
+
+```
+nodemon index.js
+```
+pm2와 비슷
