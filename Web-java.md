@@ -212,3 +212,6 @@ dispatch.forward(request, response);
 @WebServlet("/second")
 String address = (String)request.getAttribute("address");
 ```
+
+### ServletContext, ServletConfig
+
