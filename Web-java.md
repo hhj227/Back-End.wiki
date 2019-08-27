@@ -112,3 +112,5 @@ enumeration: 열거
 
 _tomcat8.5에서는 printwriter로 출력이 안됐는데 tomcat9에서는 출력이 된다_
 
+
+정확히는 모르겠지만 서블릿이 잘 안돌아갈때는 패키지를 분리해주면 된다
