@@ -58,3 +58,57 @@ servlet interface: init(), service(), destroy()
 2. 비지니스 로직 처리
 3. 처리된 결과를 클라이언트에게 리턴
 
+
+요청 api: javax.servlet.http.HttpServletRequest class
+응답 api: javax.servlet.http.HttpServletResponse class
+
+#### form tag: 
+form tag를 이용해서 브라우저에서 서블릿으로 사용자의 요청이나 데이터를 전송하고, 서블릿이 데이터를 받아옴
+
+```
+객체지향의 사실과 오해
+프로토타입과 객체
+자바: 클래스 기반 객체 모델
+javascript: 프로토타입 기반 객체 모델
+Node.js와 Spring 차이 명확하게
+```
+
+```xml
+<form name="frmInput" method="get" action="input">
+   아이디  :<input type="text" name="user_id"><br>
+   비밀번호:<input type="password" name="user_pw"><br>
+   <input type="checkbox" name="subject" value="java" checked >자바
+   <input type="checkbox" name="subject" value="C언어">C언어
+   <input type="checkbox" name="subject" value="JSP">JSP
+   <input type="checkbox" name="subject" value="안드로이드">안드로이드 
+   <br><br>
+   <input type="submit" value="전송">   
+   <input type="reset" value="초기화">
+  </form>
+```
+
+_issue: calc servlet에서 printwriter한게 브라우저 화면에 출력이 안되고 404가 뜬다_
+
+
+* GET: 보안 취약, ?, & 사용, 최대 255자
+* POST: HEAD 영역에 숨겨진 채 전송, 보안에 유리, 느림, 데이터 용량 무제한
+
+
+get, post 둘 다 쓸 경우에는 doHandle로 보내기
+
+```java
+String user_id=request.getParameter("user_id");
+String[] subject=request.getParameterValues("subject");
+```
+
+enumeration: 열거
+
+
+서블릿이 클라이언트에 응답하는 과정
+1. setContentType()을 이용해 MIME-TYPE을 지정
+2. 데이터를 출력할 PrintWriter 객체를 생성
+3. 출력 데이터를 HTML 형식으로 만듬
+4. PrintWriter의 print()나 println()을 이용해 데이터를 출력
+
+_tomcat8.5에서는 printwriter로 출력이 안됐는데 tomcat9에서는 출력이 된다_
+
