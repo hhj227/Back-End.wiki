@@ -110,7 +110,41 @@ enumeration: 열거
 3. 출력 데이터를 HTML 형식으로 만듬
 4. PrintWriter의 print()나 println()을 이용해 데이터를 출력
 
-_tomcat8.5에서는 printwriter로 출력이 안됐는데 tomcat9에서는 출력이 된다_
+✍🏼_tomcat8.5에서는 printwriter로 출력이 안됐는데 tomcat9에서는 출력이 된다_
 
 
-정확히는 모르겠지만 서블릿이 잘 안돌아갈때는 패키지를 분리해주면 된다
+✍🏼_정확히는 모르겠지만 서블릿이 잘 안돌아갈때는 패키지를 분리해주면 된다_
+
+
+✍🏼_서버 리스타트도 도움이 된다_
+
+
+## 서블릿 비지니스 로직 처리
+
+예) 책 제목을 쇼핑몰에서 검색창에 입력하고 검색 버튼을 누르면 책 제목이 서블릿으로 전송된다. 서블릿은 책 제목을 전송받아 책 제목에 대한 정보를 데이터베이스 연동 기능을 이요해 조회한다. 그리고 조회한 결과를 서블릿 응답 기능을 이용해 클라이언트 브라우저에 전송하여 결과를 보여준다.
+
+
+* 웹 사이트 회원 등록 요청 처리
+* 웹 사이트 로그인 요청 처리
+* 쇼핑몰 상품 주문 처리
+
+
+✍🏼_오라클에서는 현재 시간 넣을 때 sysdate 쓰면 되지만, mysql에서는 TIMESTAMP DEFAULT NOW()를 쓴다_
+
+
+DAO, Servlet, VO(Value Object) 클래스 생성
+* servlet: sql문으로 조회할 dao 객체 생성, 출력
+* DAO: 회원 정보 조회 sql문 실행하여 조회한 레코드들의 컬럼 값을 memberVO 객체의 속성에 설정한 다음, arraylist에 저장하고 호출한 곳으로 반환
+* VO: 테이블에서 조회한 레코드의 컬럼 값을 속성에 저장, 각각의 컬럼마다 속성/getter/setter 생성
+
+
+```java
+private static final String url = "jdbc:mysql://localhost/bookshop?serverTimezone=Asia/Seoul";
+```
+✍🏼_date에서 에러가 날때 jdbc url에 옵션 추가_
+[출처](https://offbyone.tistory.com/318)
+
+
+#### PreparedStatement
+Statement를 이용해서 데이터베이스와 연동할 경우에는 연동할때마다 dbms에서 다시 sql문을 컴파일해야 해서 속도가 느리다
+
