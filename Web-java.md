@@ -167,11 +167,48 @@ Statement를 이용해서 데이터베이스와 연동할 경우에는 연동할
 
 
 포워드 방법
-1. redirect: 브라우저, sendRedirect()
-2. refresh: 브라우저
-3. location: js
-4. dispatch: 서블릿이 직접 다른 서블릿에게 요청
+1. redirect: 브라우저, sendRedirect(), 파라미터 전달도 가능 ex) 
+```java
+response.sendRedirect("second?name=lee");
+String name = request.getParameter("name");
+```
+2. refresh: 브라우저, response.addHeader("Refresh","1;url=second");
+3. location: js, location.href='요청할 servlet or jsp'
+4. dispatch: 서블릿이 직접 다른 서블릿에게 요청->클라이언트 측에서는 포워드가 진행되었는지 알 수 없음, RequestDispatcher dis = request.getRequestDispatcher("포워드할 servlet or jsp"); dis.forward(request,response);
 
 
+### 바인딩
+서블릿에서 다른 서블릿 또는 jsp로 대량의 데이터를 공유하거나 전달
+HttpServletRequest, HttpSession, ServletContext 객체에서 사용됨
 
+```java
+setAttribute(String name, Object obj) //자원을 각 객체에 바인딩
+getAttribute(String name) //각 객체에 바인딩된 자원을 name으로 가져온다
+removeAttribute(String name) //각 객체에 바인딩된 자원을 name으로 제거
+```
 
+1. HttpServletRequest를 이용한 redirect 포워딩 시 바인딩
+
+```java
+@WebServlet("/first")
+request.setAttribute("address", "서울시 성북구");
+response.sendRedirect("second");
+
+@WebServlet("/second")
+String address = (String)request.getAttribute("address");
+```
+
+결과는 null이 나온다 why❓ redirect 방식으로는 서블릿에서 바인딩한 데이터를 다른 서블릿으로 전송할 수 없다. 
+GET방식으로 전송할 수도 있지만 대량의 정보를 보내기에는 문제가 있고 보안에 취약하다.
+
+2. HttpServletRequest를 이용한 dispatch 포워딩 시 바인딩
+
+```java
+@WebServlet("/first")
+request.setAttribute("address", "서울시 성북구");
+RequestDispatcher dispatch = request.getRequestDispatcher("second");
+dispatch.forward(request, response);
+
+@WebServlet("/second")
+String address = (String)request.getAttribute("address");
+```
