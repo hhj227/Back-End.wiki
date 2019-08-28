@@ -215,3 +215,103 @@ String address = (String)request.getAttribute("address");
 
 ### ServletContext, ServletConfig
 
+ServletContext 클래스는 톰캣 컨테이너 실행 시 각 컨텍스트마다 한 개의 ServletContext 객체를 생성한다. ServletContext 객체는 웹 앱이 실행되면서 앱 전체의 공통 자원이나 정보를 미리 바인딩해서 서블릿들이 공유하여 사용한다.
+
+
+ServletContext 기능
+* 서블릿에서 파일 접근 기능
+* 자원 바인딩 기능
+* 로그 파일 기능
+* 컨텍스트에서 제공하는 설정 정보 제공 기능
+
+
+ServletContext는 컨텍스트당 생성되는 반면에 ServletConfig는 각 서블릿에 대해 생성된다.
+
+
+ServletContext에 바인딩 된 데이터는 모든 서블릿들(사용자)이 접근할 수 있다. 웹 앱에서 모든 사용자가 공통으로 사용하는 데이터는 ServletContext에 바인딩해 놓고 사용하면 편리하다.
+
+
+메뉴 같은 경우에는 대부분의 웹 앱에서 공통으로 사용하는 기능이므로 web.xml에 설정해놓고 프로그램 시작 시 초기화할때 가져와서 사용하면 편리하다. 
+
+
+#### ServletConfig 기능
+* ServletContext 객체를 얻는 기능
+* 서블릿에 대한 초기화 작업 기능
+* 공유 불가능
+
+
+web.xml을 이용해 매개변수를 설정할 수도 있지만 요즘은 잘 사용하지 않는 방법이다. <init-param>
+
+
+### Load-on-startup
+최초 요청 시 실행 시간이 길어지는 것을 보완. 우선순위를 부여한다.
+```java
+@WebServlet(name = "loadConfig", urlPatterns = { "/loadConfig" }, loadOnStartup=1)
+```
+브라우저에서 /loadConfig로 요청하면 web.xml이 아니라 ServletContext 객체에서 메뉴 항목을 가져온 후 출력하기 때문에 파일에서 읽어 들여와 출력하는 것보다 빨리 출력할 수 있다.
+
+
+web.xml에 설정하는 방법도 있다.
+```xml
+<servlet>
+		<servlet-name>loadConfig</servlet-name>
+		<servlet-class>sec06.ex02.LoadAppConfig</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+```
+
+
+✍🏼_context 없이 getInitParameter 하면 ServletConfig에서 파라미터 가져오고, context.getInitParameter하면 web.xml에서 정보를 불러온다_
+
+
+✍🏼_xml에서는 띄어쓰기를 많이 하더라도 띄어쓰기 하나로 인식한다_
+
+
+
+## 쿠키와 세션
+
+### 세션 트래킹
+쇼핑몰을 이용하는 일반 사용자들은 로그인 상태를 각각의 웹페이지들이 자동적으로 알고 있을 것이라 생각한다. 하지만 실제 HTTP 프로토콜 방식으로 통신하는 웹 페이지들은 서로 어떤 정보도 공유하지 않는 stateless 방식으로 통신한다.
+---
+사용자 입장에서 웹 페이지 사이의 상태나 정보를 공유하려면 *세션 트래킹*이라는 웹 페이지 연결 기능을 구현해야 한다.
+---
+웹 페이지 연동 방법
+* <hidden> tag
+* URL Rewriting: GET
+* cookie: client PC
+* session: server memory
+
+
+request의 GET 방식을 사용하는 것은 아주 간단한 정보만을 넘길때만 사용하자
+
+
+### 쿠키
+
+쿠키 특징
+* 정보가 클라이언트에 저장
+* 용량 4kb
+* 보안 취약
+* 도메인당 쿠키 생성
+
+
+Persistence 쿠키|Session 쿠키
+---|---
+파일|브라우저 메모리
+로그인 유무/팝업창 제한|사이트 접속시 세션 인증 정보 유지
+인자값 양수, setMaxAge()|인자값 음수
+
+
+### 세션
+
+* 보안이 요구되는 정보는 대부분 세션을 이용한다.
+* 사용자당 1개 생성
+* 유효시간 가짐(톰캣 기본 시간은 30분)
+* 서버에 최초 접속하면 서버의 서블릿은 세션 객체를 생성한 후 세션 객체에 대한 세션 id를 브라우저에 전송
+* 쿠키 이름: jsessionId
+* HttpSession 객체는 HttpServletRequest의 getSession() 메서드를 호출해서 생성한다. 파라미터 타입은 boolean이고 기본값은 true
+* 브라우저 시크릿모드에서는 세션이 매번 새로 만들어진다. invalidate()메서드를 이용하면 세션을 언제든지 삭제할 수 있다
+* 은행사이트에서 주로 세션 유효 시간을 재설정한다
+```java
+session.setMaxInactiveInterval(5) //세션 유효시간을 5초로 설정
+```
+
