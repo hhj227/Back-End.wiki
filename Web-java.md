@@ -324,3 +324,65 @@ session.setMaxInactiveInterval(5) //세션 유효시간을 5초로 설정
 
 ☠️_jsessionid에서 에러가 나는데 왜 때문인지 모르겠다_
 
+
+## 서블릿의 필터와 리스너 기능
+
+*서블릿 속성: 서블릿 API 클래스(ServletContext, HttpSession, HttpServletRequest)에 저장되는 객체(정보)*
+
+
+서블릿 스코프: 서블릿 API에 바인딩된 속성에 대한 접근 범위
+* ServletContext: application scope
+* HttpSession: Session scope
+* HttpServletRequest: request scope
+
+
+스코프 기능
+* 로그인 상태 유지 기능
+* 장바구니 기능
+* MVC의 Model과 View의 데이터 전달 기능
+
+/set으로 바인딩하고 /get으로 요청하는 경우 request 객체가 다르므로 request 객체는 null 출력, 다른 브라우저에서 요청하면 세션 객체 null
+
+
+### URL 패턴
+
+* ex1) /first/test
+* ex2) /first/*
+* ex3) *.do
+
+mapping
+* /first/test ➡️ ex1
+* /first/base ➡️ ex2
+* /first ➡️ ex2
+* /first/base.do ➡️ ex2
+* /base.do ➡️ ex3
+* /second/base.do ➡️ ex3
+
+
+### Filter API
+필터: 브라우저에서 서블릿에 요청하거나 응답할때 미리 요청이나 응답에 관련해 여러가지 작업을 처리하는 기능
+---
+요청 필터
+* 사용자 인증 및 권한 검사
+* 요청 시 요청 관련 로그 작업
+* 인코딩 기능
+---
+응답 필터
+* 응답 결과에 대한 암호화 작업
+* 서비스 시간 측정
+---
+메서드
+* destroy()
+* doFilter()
+* init()
+
+
+doFilter() 메서드를 기준으로 위쪽에 위치한 코드는 요청 필터, 아래에 위치한 코드는 응답 필터 기능을 수행
+
+
+### Listener API
+
+HttpSessionBindingListener를 이용해 로그인 접속자 수 표시
+
+
+
