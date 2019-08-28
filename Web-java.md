@@ -315,3 +315,12 @@ Persistence 쿠키|Session 쿠키
 session.setMaxInactiveInterval(5) //세션 유효시간을 5초로 설정
 ```
 
+
+톰캣이 조료된 후에도 세션이 메모리에서 삭제되지 않는 경우가 있으므로 톰캣 설정 파일인 context.xml을 열어 <Manager pathname="" /> 태그의 주석을 해제해야 한다.
+
+
+브라우저에서 쿠키 기능을 사용할 수 없게 설정했다면 쿠키, 세션 기능을 사용할 수 없다. 이럴때 encodeURL() 메서드를 이용해 직접 서버에서 브라우저로 응답을 먼저 보낸 뒤 URL Rewriting 방법을 이용해 jsessionId를 서버로 전송하여 세션 기능을 사용한다.
+
+
+☠️_jsessionid에서 에러가 나는데 왜 때문인지 모르겠다_
+
