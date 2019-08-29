@@ -516,6 +516,38 @@ web.xml
 ```
 
 
+실행 과정
+1. 브라우저 요청 시 JSP 파일을 컴파일
+2. 컴파일 시 <jsp:include>가 지시하는 JSP를 요청
+3. 요청된 JSP를 컴파일
+4. 컴파일된 JSP가 응답을 보낸다
+5. JSP는 브라우저에서 요청한 응답 결과를 출력한다.
+
+
+### 13.2 포워드 액션 태그
+
+RequestDispatcher를 대체할 수 있음
+
+```jsp
+<jsp:forward page="포워딩할 jsp 페이지">
+...
+</jsp:forward>
+```
+
+### useBean, setProperty, getProperty
+
+자바 빈: 웹 프로그램, 즉 Java EE 프로그래밍 시 여러 객체를 거치면서 만들어지는 데이터를 저장하거나 전달하는데 사용. DTO(Data Transfer Object), VO(Value Object) 클래스와 같은 개념
+
+
+
+
+
+
+
+
+
+
+
 
 
 
