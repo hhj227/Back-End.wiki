@@ -536,9 +536,26 @@ RequestDispatcher를 대체할 수 있음
 
 ### useBean, setProperty, getProperty
 
-자바 빈: 웹 프로그램, 즉 Java EE 프로그래밍 시 여러 객체를 거치면서 만들어지는 데이터를 저장하거나 전달하는데 사용. DTO(Data Transfer Object), VO(Value Object) 클래스와 같은 개념
+*자바 빈*: 웹 프로그램, 즉 Java EE 프로그래밍 시 여러 객체를 거치면서 만들어지는 데이터를 저장하거나 전달하는데 사용. DTO(Data Transfer Object), VO(Value Object) 클래스와 같은 개념
+
+✍🏼_JSP에서는 에러가 나는데 그래도 사이트가 동작한다. 뭘까_
 
 
+---
+
+*유즈 빈*: 자바 빈 사용하면 화면 복잡해지는거 보완하기 위해서 나옴. 자바 안써도 됨
+
+```jsp
+<jsp:useBean id="빈 이름" class="패키지 이름을 포함한 자바 빈 클래스 [scope="접근범위"]/>
+//scope 기본 값은 page
+```
+
+---
+
+*setProperty/getProperty 액션 태그*
+
+
+유즈빈에서 여전히 빈 속성에 값 설정할때 setter 사용하는거 보완
 
 
 
