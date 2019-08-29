@@ -499,3 +499,93 @@ web.xml
 ✍🏼_개발을 마치고 실제 서비스를 제공할때는 웹 사이트에 대한 도메인 이름을 구한 후 웹 호스팅 업체에서 제공하는 방법으로 브라우저에서 도메인 이름으로 요청해야 한다. 그리고 다시 컨텍스트 이름으로 재요청하도록 설정한다._
 
 
+## 13. 자바 코드를 없애는 액션 태그
+
+### 13.1 인클루드 액션 태그
+항목|인클루드 액션 태그|인클루드 디렉티브 태그
+---|---|---
+기능|JSP 레이아웃 모듈화|JSP 레이아웃 모듈화
+처리 시간|요청 시간에 처리|JSP를 자바 코드로 변환 시 처리
+데이터 처리 방법|param 액션 태그를 이용해 동적 처리 기능|정적 처리만 가능
+포함된 JSP 자바 파일 변환 여부|포함되는 JSP가 각각 자바 파일로 생성|포함되는 JSP가 포함하는 JSP에 합쳐진 후 한 개의 자바 파일로 생성
+
+
+---
+‼️ 지루해서 13강~15강 건너뜀. 
+---
+
+## 16. HTML5와 제이쿼리
+
+HTML5: 동영상, 오디오, 지리 위치 정보 등을 지원, 플러그인 설치 없이 화려한 그래픽 효과 구현 가능, 운영체제와 상관없이 스마트폰, 태블릿 같은 모바일 환경에서도 기능 구현 가능
+---
+새로 추가된 기능
+```
+header, hgroup, nav, section, article, aside, footer
+```
+
+### 제이쿼리
+
+제이쿼리란?<br>
+화면의 동적 기능을 자바스크립트보다 좀 더 쉽고 편리하게 개발할 수 있게 해주는 자바스크립트 기반 라이브러리
+
+
+제이쿼리 쓸 수 있게 하기
+```html
+<script src="http://code.jquery.com/jqeury-latest.min.js"></script>
+```
+
+jquery는 HTML 객체(DOM)를 탐색하는 방법으로 CSS 선택자를 이용한다. script tag 안에서 쓰인다.
+
+
+```html
+$(document).ready(function(){				
+  alert($("#unique2").html());	
+});
+
+function addHtml(){
+	 $("#article").html('안녕하세요'+'<br>');
+
+function addImage(){
+	 $(".class1").html("<img src='../image/duke.png'>");
+	 
+ }
+
+function addImage(){
+	 $("div").html("<img src='../image/duke.png'>");
+	 
+ }
+
+function fn_process(){
+   var value=$("#t_input").val();
+   $("#t_output").val(value);
+ }
+```
+
+### Ajax
+
+클라이언트 측에서의 작업과는 상관없이 비동기적으로 서버와 작업을 수행할때 Ajax 기능을 사용한다. 
+페이지 이동 없이 데이터 처리가 가능하고, 서버의 처리를 기다리지 않고 비동기 요청이 가능하다.
+
+
+Ajax = Asynchronous Javascript + XML
+
+
+```html
+$.ajax({
+type: "post or get",
+async: "true or false",
+url: "request할 url",
+data: {전송할 데이터},
+dataType: "서버에서 전송받을 데이터형식",
+success: {
+//정상 요청, 응답 시 처리
+},
+error: function(xhr, status, error){
+//오류 발생 시 처리
+},
+complete:function(data, testStatus){
+//작업 완료 후 처리
+}
+});
+```
+
