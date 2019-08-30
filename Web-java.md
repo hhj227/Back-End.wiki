@@ -558,12 +558,170 @@ RequestDispatcher를 대체할 수 있음
 유즈빈에서 여전히 빈 속성에 값 설정할때 setter 사용하는거 보완
 
 
+전송된 매개변수 이름과 빈 속성을 비교한 후 동일한 빈에 값을 자동으로 설정한다.
+```jsp
+<jsp:setProperty name="m" property="*" />
+
+<td> <jsp:getProperty name="m"  property="id"  /> </td>
+          <td> <jsp:getProperty name="m"  property="pwd"  />  </td>
+          <td> <jsp:getProperty name="m"  property="name"     /> </td>
+          <td> <jsp:getProperty name="m"  property="email"  /> </td>
+```
+
+
+## 14. 표현 언어와 JSTL
+
+
+표현 언어(EL, Expression Language): 자바 코드가 들어가는 표현식을 좀 더 편리하게 사용하기 위해 도입된 데이터 출력 기능
+
+
+✍🏼_JSP 페이지에서 표현 언어 사용하려면 페이지 디렉티브 태그의 속성인 isELIgnored를 false로 설정해야 한다_
+
+
+```
+${표현식 or 값}
+```
+
+
+ne, gt, lt, ge, empty, 
+
+
+포워드
+```jsp
+<jsp:forward page="member.jsp">
+```
+requestScope를 이용하면 request 객체에 바인딩된 데이터에 접근할 수 있다. session, application 객체도 마찬가지
+
+
+```
+${빈이름.속성이름}
+
+${Collection객체이름[index].속성이름 }
+
+${HashMap객체이름.name}
+
+${부모빈이름.자식속성이름.속성이름} //has-a 관계 빈
+```
+
+
+### 표현 언어로 바인딩 속성 출력하기
+
+request, session, application, MemberBean 내장 객체에 회원 정보 바인딩
+```jsp
+request.setCharacterEncoding("utf-8");
+  request.setAttribute("id","hong");
+  request.setAttribute("pwd", "1234");
+  session.setAttribute("name", "홍길동");
+  application.setAttribute("email", "hong@test.com");
+
+```
+
+
+스코프 우선순위<br>
+page>request>session>application
+
+
+### 커스텀 태그
+
+* JSTL(JSP Standard Tag Library)
+* 개발자 커스텀 태그: JSTL 이외에 개발자가 필요에 의해 만든 태그로, 스트러츠나 스프링 프레임워크에서 미리 만들어서 제공
+
+[jstl download](http://tomcat.apache.org/download-taglibs.cgi)
+
+
+아래 코드 추가해줘야 함
+```jsp
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+```
+
+
+### Core 태그 라이브러리
+
+```jsp
+//변수 지정
+<c:set>
+
+//example
+<c:set  var="id"  value="hong"  scope="page" />
+
+<c:set var="contextPath" value="${pageContext.request.contextPath}" />
 
 
 
 
+<c:remove>
+
+//c:set으로 선언한 변수 지우기
+<c:remove var="변수이름" [scope="scope 속성 중 하나"] />
 
 
+
+<c:if>
+
+//test는 표현 언어를 이용해 수행할 조건식 위치를 표현
+<c:if test="${조건식}" var="변수이름" [scope="scope 속성 중 하나"] /> 
+
+//example
+<c:if test="${(id=='hong') && (name=='홍길동')}">
+  <h1>아이디는 ${id}이고, 이름은 ${name }입니다.</h1>
+</c:if>
+
+
+
+<c:choose>
+
+//switch문 기능
+<c:choose>
+<c:when test="조건식1" >본문내용1</c:when>
+<c:when test="조건식2" >본문내용2</c:when>
+...
+<c:otherwise>본문내용n</c:otherwise>
+</c:if>
+
+
+
+<c:forEach>
+
+<c:forEach var="변수이름" items="반복할개체이름" begin="시작값" end="마지막값" step="증가값" varStatus="반복상태변수이름">
+...
+</c:forEach>
+
+<c:forEach var="member" items="${membersList}" >	
+   <tr align="center">
+      <td>${member.id}</td>
+      <td>${member.pwd}</td>
+      <td>${member.name}</td>
+      <td>${member.email}</td>
+   </tr>
+ </c:forEach>
+
+
+
+<c:url>
+
+<c:url var="변수이름" value="URL경로" [scope="scope 속성 중 하나"] >
+[ <c:param name="매개변수이름" value="전달값" /> ]
+</c:url>
+
+
+
+<c:redirect>
+
+<c:redirect url="redirect할 URL">
+[ <c:param name="매개변수이름" value="전달값" /> ]
+...
+</c:redirect>
+
+
+
+<c:out>
+
+//화면에 지정한 값을 출력해주는 태그. 표현 언어와 기능은 거의 동일하지만 기본값 설정 기능 등을 제공하므로 더 편리하게 사용 가능
+//escapeXml=true: 그대로 출력, false: 특수문자로 변환되어 출력
+<c:out value="출력값" default="기본값" [escapeXml="boolean값"] >
+
+
+```
 
 
 
@@ -662,4 +820,3 @@ JSON(Javascript Object Notation): name/value 쌍으로 이루어진 데이터 �
 ```js
 JSON.parse(제이슨 객체 스트링)
 ```
-
