@@ -724,6 +724,11 @@ page>request>session>application
 ```
 
 
+jsp 다국어 태그 라이브러리: <fmt: ~~~ >
+
+
+
+한글을 아스키 코드로: properties editor
 
 
 
