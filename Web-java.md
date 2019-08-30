@@ -732,13 +732,15 @@ jsp 다국어 태그 라이브러리: <fmt: ~~~ >
 
 
 
+## 15. JSP 오픈소스 기능
+
+
+[파일 업로드 라이브러리 설치](http://commons.apache.org/proper/commons-fileupload/)
+[파일 업로드 라이브러리 설치2](http://commons.apache.org/proper/commons-io/download_io.cgi)
 
 
 
-
----
-‼️ 지루해서 13강~15강 건너뜀. 
----
+☠️_업로드는 됐는데 다운로드가 안된다. 왜인지는 모르겠지만 귀찮으니까 패스_
 
 ## 16. HTML5와 제이쿼리
 
@@ -825,3 +827,5 @@ JSON(Javascript Object Notation): name/value 쌍으로 이루어진 데이터 �
 ```js
 JSON.parse(제이슨 객체 스트링)
 ```
+
+
