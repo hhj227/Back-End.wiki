@@ -857,6 +857,17 @@ Model(DAO, VO)-View(JSP)-Controller(Servlet)
 member/listMembers.do
 ```
 
+CREATE TABLE t_Board(
+articleNO int primary key,
+parentNO int default 0,
+title varchar(500) not null,
+content varchar(4000),
+imageFileName varchar(30),
+writedate datetime default now() not null,
+id varchar(10),
+CONSTRAINT FK_ID FOREIGN KEY(id) REFERENCES t_member(id)
+);
+
 
 
 
