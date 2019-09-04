@@ -857,6 +857,7 @@ Model(DAO, VO)-View(JSP)-Controller(Servlet)
 member/listMembers.do
 ```
 
+```sql
 CREATE TABLE t_Board(
 articleNO int primary key,
 parentNO int default 0,
@@ -868,6 +869,59 @@ id varchar(10),
 CONSTRAINT FK_ID FOREIGN KEY(id) REFERENCES t_member(id)
 );
 
+insert into t_board(articleNO, parentNO, title, content, imageFileName, writedate, id) values(1,0,'테스트글입니다.','테스트글입니다', null, now(), 'hong');
+
+commit; //insert 후에 반드시 커밋
+```
+
+구조
+
+view(jsp)-controller(boardcontroller)-model(boardservice,boardDAO)
+---
+articleVO
+
+
+서비스 클래스를 거쳐서 DAO 클래스 기능 수행
+➡️ WHY? DAO는 데이터베이스에 접근하는 기능을 수행하고 Service는 실제 프로그램을 업무에 적용하는 사용자 입장에서 업무 단위(단위기능, 하나의 논리적인 기능), 즉 트랜잭션으로 작업 수행
+
+
+Service 클래스의 각 메서드는 DAO의 여러 sql문을 묶어서 하나의 단위 기능 수행
 
 
 
+---
+ 😅 집중 안돼서 MVC 일단 건너뜀
+---
+
+
+## 18. 스프링 프레임워크
+
+프레임워크: '어떤 것을 구성하는 구조 또는 뼈대'<br>
+'기능을 미리 클래스나 인터페이스 등으로 만들어 제공하는 반제
+
+
+프레임워크를 사용하는 이유: 일정한 기준에 따라 개발이 이루어지므로 개발 생산성과 품질이 보장된 애플리케이션을 개발할 수 있음
+
+
+스프링
+* 자바 웹 애플리케이션 개발을 위한 오픈 소스 프레임워크
+* 경량 프레임워크
+* 경량 컨테이너
+* 빈(클래스 객체)을 개발자가 아닌 스프링이 권한을 가지고 직접 관리
+* 제어 역행(IoC, Inversion of Control): 앱 간의 느슨한 결합을 제어, 서블릿이나 빈 등을 개발자가 코드에서 생성하지 않고 프레임워크가 직접 수행
+* 의존성 주입(DI, Dependency Injection): 클래스 객체를 개발자가 코드에서 생성하지 않고 프레임워크가 생성하여 사용
+* 관점 지향(AOP, Aspect-Oriented Programming): 자원 관리, 핵심 기능 외 부수 기능들을 분리 구현하여 모듈성 증가
+
+
+톰캣: 서블릿 컨테이너
+
+
+
+## 32. 스프링 부트
+
+
+[Maven vs Gradle](https://bkim.tistory.com/13)
+
+```
+brew install gradle
+```
