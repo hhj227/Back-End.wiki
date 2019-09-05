@@ -889,6 +889,14 @@ Service 클래스의 각 메서드는 DAO의 여러 sql문을 묶어서 하나�
 
 [맥에서 oracle 사용하기](https://stophyun.tistory.com/190)
 
+
+oracle level을 mysql에서 사용할 수 없나 알아본다.
+
+
+
+
+
+
 ---
  😅 집중 안돼서 MVC 일단 건너뜀
 ---
