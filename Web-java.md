@@ -887,7 +887,7 @@ articleVO
 
 Service 클래스의 각 메서드는 DAO의 여러 sql문을 묶어서 하나의 단위 기능 수행
 
-
+[맥에서 oracle 사용하기](https://stophyun.tistory.com/190)
 
 ---
  😅 집중 안돼서 MVC 일단 건너뜀
